@@ -32,7 +32,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0, // a retry would mask flakiness in the baseline itself
   reporter: process.env.CI ? 'github' : 'list',
-   snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}-{arg}{ext}',
+   snapshotPathTemplate: '{testDir}/__screenshots__/{platform}-{projectName}-{arg}{ext}',
   expect: {
     toHaveScreenshot: {
        // Stricter locally (same OS as the baselines), looser in CI (different OS).
