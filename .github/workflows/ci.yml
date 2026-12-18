@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Cheapest checks first: registry metadata and workflow syntax should fail
+      # in seconds, not after a full build.
+      - name: Validate tool registry
+        run: npm run validate
+
+      - name: Validate workflow YAML
+        run: npm run validate:workflows
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit, component and tool-correctness tests
+        run: npm test
+
+      - name: Production build (SSG + sitemap + SEO gate)
+        env:
+          VITE_SITE_URL: https://example.github.io/toolbox
+        run: npm run build
+
+      - name: Performance budget
+        run: npm run verify:perf
+
+      - name: GitHub Pages sub-path verification (static)
+        run: npm run verify:pages
+
+      - name: Install Playwright (chromium only)
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: GitHub Pages sub-path runtime tests
+        run: npm run test:pages
+
+      - name: Visual regression
+        run: npm run test:visual

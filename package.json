@@ -1,0 +1,59 @@
+{
+  "name": "toolbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cyberpunk hacker-style online tools. Local-first, privacy first.",
+  "scripts": {
+    "dev": "vite",
+      "build": "npm run validate && npm run validate:workflows && npm run typecheck && vite-ssg build && npm run postbuild",
+      "postbuild": "node scripts/generate-sitemap.mjs && node scripts/verify-seo.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:pages": "playwright test -c playwright.pages.config.ts",
+      "test:visual": "playwright test -c playwright.visual.config.ts",
+      "test:visual:update": "playwright test -c playwright.visual.config.ts --update-snapshots",
+    "validate": "node scripts/validate-tools.mjs",
+      "validate:workflows": "node scripts/validate-workflows.mjs",
+      "verify:seo": "node scripts/verify-seo.mjs",
+      "verify:perf": "node scripts/verify-perf.mjs",
+      "verify:pages": "node scripts/verify-pages.mjs",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.94.0",
+    "@unhead/vue": "^3.5.5",
+    "exceljs": "^4.4.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "pinia": "4.1.1",
+    "qrcode": "^1.5.4",
+    "unhead": "^3.5.5",
+    "vue": "3.5.47",
+    "vue-i18n": "11.5.2",
+    "vue-router": "5.7.3",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^22.15.30",
+    "@types/qrcode": "^1.5.5",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vue/test-utils": "^2.4.6",
+    "beasties": "^0.3.5",
+    "jsdom": "26.1.0",
+    "prettier": "^3.6.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "8.4.4",
+    "vite-ssg": "29.1.0",
+    "vitest": "5.1.2",
+    "vue-tsc": "^3.1.1"
+    },
+    "overrides": {
+      "jsdom": "26.1.0"
+  }
+}

@@ -1,0 +1,109 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Validate registry, workflows and types
+        run: |
+          npm run validate
+          npm run validate:workflows
+          npm run typecheck
+
+      - name: Unit and tool-correctness tests
+        run: npm test
+
+      # Build at the ROOT base first. E2E and visual tests serve this build with
+      # `vite preview` (base '/'), so dist here must be a root-path build.
+      # Previously this step built with VITE_BASE=/<repo>/, and every test that
+      # followed failed to hydrate: scripts under /<repo>/assets/ are answered by
+      # the root preview with 200 + text/html (measured), so nothing executed.
+      - name: Build for testing (root base)
+        env:
+          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: npm run build
+
+      - name: Performance budget
+        run: npm run verify:perf
+
+      # Produces the isolated sub-path build in dist-pages/ and audits it.
+      # This does NOT touch dist/ (scripts/verify-pages.mjs: OUT = 'dist-pages').
+      - name: GitHub Pages sub-path verification (static)
+        env:
+          PAGES_REPO: ${{ github.event.repository.name }}
+        run: npm run verify:pages
+
+      - name: Install Playwright (chromium only)
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests (root build)
+        run: npm run test:e2e
+
+      - name: GitHub Pages sub-path runtime tests
+        env:
+          PAGES_REPO: ${{ github.event.repository.name }}
+        run: npm run test:pages
+
+      - name: Visual regression
+        run: npm run test:visual
+
+      # Final artifact: rebuild dist with the real sub-path base. Nothing reads
+      # dist after this point except the sanity check and upload-pages-artifact.
+      - name: Build deployment artifact (sub-path base)
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: npm run build
+
+      - name: Sanity-check the artifact
+        run: |
+          set -e
+          BASE="/${{ github.event.repository.name }}/"
+          test -f dist/zh/index.html
+          test -f dist/sitemap.xml
+          test -f dist/404.html
+          grep -q "src=\"${BASE}assets/" dist/zh/index.html
+          if grep -q 'src="/assets/' dist/zh/index.html; then
+            echo "::error::root-absolute asset reference would 404 in production"
+            exit 1
+          fi
+          echo "artifact OK: assets served from ${BASE}assets/"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,2437 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "developer",
+      "code": "DEV",
+      "name": {
+        "zh": "开发工具",
+        "en": "Developer"
+      },
+      "description": {
+        "zh": "JSON、XML、YAML、编码与正则等开发者日常工具。",
+        "en": "Formatting, encoding and regex utilities for everyday development."
+      },
+      "keywords": [
+        "json",
+        "xml",
+        "yaml",
+        "base64",
+        "regex",
+        "developer"
+      ]
+    },
+    {
+      "id": "text",
+      "code": "TXT",
+      "name": {
+        "zh": "文本处理",
+        "en": "Text"
+      },
+      "description": {
+        "zh": "去重、排序、对比、大小写等纯文本处理工具。",
+        "en": "Deduplicate, sort, diff and transform plain text."
+      },
+      "keywords": [
+        "text",
+        "duplicate",
+        "sort",
+        "diff",
+        "case"
+      ]
+    },
+    {
+      "id": "files",
+      "code": "FILE",
+      "name": {
+        "zh": "文件处理",
+        "en": "Files"
+      },
+      "description": {
+        "zh": "PDF、表格、哈希与文件编码处理工具。",
+        "en": "PDF, spreadsheet, hash and encoding tools that run in your browser."
+      },
+      "keywords": [
+        "pdf",
+        "excel",
+        "csv",
+        "hash",
+        "file"
+      ]
+    },
+    {
+      "id": "images",
+      "code": "IMG",
+      "name": {
+        "zh": "图片处理",
+        "en": "Images"
+      },
+      "description": {
+        "zh": "压缩、裁剪、格式转换与取色等图片工具。",
+        "en": "Compress, crop, convert and analyze images locally."
+      },
+      "keywords": [
+        "image",
+        "compress",
+        "crop",
+        "webp",
+        "exif"
+      ]
+    },
+    {
+      "id": "network",
+      "code": "NET",
+      "name": {
+        "zh": "网络工具",
+        "en": "Network"
+      },
+      "description": {
+        "zh": "IP、DNS、证书与 UA 等网络诊断工具。",
+        "en": "Diagnostics for IP, DNS, certificates and user agents."
+      },
+      "keywords": [
+        "network",
+        "dns",
+        "ip",
+        "ssl",
+        "user-agent"
+      ]
+    },
+    {
+      "id": "calculator",
+      "code": "CALC",
+      "name": {
+        "zh": "计算工具",
+        "en": "Calculator"
+      },
+      "description": {
+        "zh": "日期、时间戳、单位与进制换算工具。",
+        "en": "Date, timestamp, unit and base conversion calculators."
+      },
+      "keywords": [
+        "calculator",
+        "date",
+        "timestamp",
+        "unit",
+        "base"
+      ]
+    },
+    {
+      "id": "generator",
+      "code": "GEN",
+      "name": {
+        "zh": "随机生成",
+        "en": "Generator"
+      },
+      "description": {
+        "zh": "密码、UUID、二维码与随机颜色生成器。",
+        "en": "Generate passwords, UUIDs, QR codes and colors securely."
+      },
+      "keywords": [
+        "random",
+        "password",
+        "uuid",
+        "qrcode",
+        "color"
+      ]
+    },
+    {
+      "id": "security",
+      "code": "SEC",
+      "name": {
+        "zh": "安全工具",
+        "en": "Security"
+      },
+      "description": {
+        "zh": "哈希、HMAC、AES 与脱敏等本地安全工具。",
+        "en": "Hash, HMAC, AES and masking tools that never leave your device."
+      },
+      "keywords": [
+        "security",
+        "hash",
+        "hmac",
+        "aes",
+        "mask"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "DEV-001",
+      "slug": "json-formatter",
+      "category": "developer",
+      "icon": "FileBraces",
+      "name": {
+        "zh": "JSON 格式化",
+        "en": "JSON Formatter"
+      },
+      "description": {
+        "zh": "美化、压缩并校验 JSON，错误定位到行列。",
+        "en": "Beautify, minify and validate JSON with precise error locations."
+      },
+      "keywords": [
+        "json",
+        "format",
+        "beautify",
+        "minify",
+        "validate"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "JSON 格式化 - 在线JSON 格式化工具 | ToolBox",
+          "en": "JSON Formatter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "美化、压缩并校验 JSON，错误定位到行列。 完全免费，无需注册。",
+          "en": "Beautify, minify and validate JSON with precise error locations. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-002",
+      "slug": "xml-formatter",
+      "category": "developer",
+      "icon": "CodeXml",
+      "name": {
+        "zh": "XML 格式化",
+        "en": "XML Formatter"
+      },
+      "description": {
+        "zh": "XML 美化、压缩与结构校验。",
+        "en": "Pretty-print, minify and validate XML."
+      },
+      "keywords": [
+        "xml",
+        "format",
+        "pretty",
+        "minify"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "XML 格式化 - 在线XML 格式化工具 | ToolBox",
+          "en": "XML Formatter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "XML 美化、压缩与结构校验。 完全免费，无需注册。",
+          "en": "Pretty-print, minify and validate XML. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-003",
+      "slug": "yaml-formatter",
+      "category": "developer",
+      "icon": "FileCode",
+      "name": {
+        "zh": "YAML 格式化",
+        "en": "YAML Formatter"
+      },
+      "description": {
+        "zh": "YAML 解析、格式化与 JSON 互转。",
+        "en": "Parse, format and convert YAML to and from JSON."
+      },
+      "keywords": [
+        "yaml",
+        "format",
+        "convert",
+        "json"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "YAML 格式化 - 在线YAML 格式化工具 | ToolBox",
+          "en": "YAML Formatter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "YAML 解析、格式化与 JSON 互转。 完全免费，无需注册。",
+          "en": "Parse, format and convert YAML to and from JSON. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-004",
+      "slug": "sql-formatter",
+      "category": "developer",
+      "icon": "Database",
+      "name": {
+        "zh": "SQL 格式化",
+        "en": "SQL Formatter"
+      },
+      "description": {
+        "zh": "支持多种方言的 SQL 美化与压缩。",
+        "en": "Beautify and minify SQL across multiple dialects."
+      },
+      "keywords": [
+        "sql",
+        "format",
+        "dialect",
+        "query"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "SQL 格式化 - 在线SQL 格式化工具 | ToolBox",
+          "en": "SQL Formatter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "支持多种方言的 SQL 美化与压缩。 完全免费，无需注册。",
+          "en": "Beautify and minify SQL across multiple dialects. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-005",
+      "slug": "html-formatter",
+      "category": "developer",
+      "icon": "Code",
+      "name": {
+        "zh": "HTML 格式化",
+        "en": "HTML Formatter"
+      },
+      "description": {
+        "zh": "HTML 美化与压缩，全程按纯文本处理。",
+        "en": "Pretty-print and minify HTML, always treated as text."
+      },
+      "keywords": [
+        "html",
+        "format",
+        "pretty",
+        "minify"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "HTML 格式化 - 在线HTML 格式化工具 | ToolBox",
+          "en": "HTML Formatter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "HTML 美化与压缩，全程按纯文本处理。 完全免费，无需注册。",
+          "en": "Pretty-print and minify HTML, always treated as text. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-006",
+      "slug": "css-formatter",
+      "category": "developer",
+      "icon": "Braces",
+      "name": {
+        "zh": "CSS 格式化",
+        "en": "CSS Formatter"
+      },
+      "description": {
+        "zh": "CSS 美化、压缩与括号校验。",
+        "en": "Format, minify and balance-check CSS."
+      },
+      "keywords": [
+        "css",
+        "format",
+        "minify",
+        "style"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "CSS 格式化 - 在线CSS 格式化工具 | ToolBox",
+          "en": "CSS Formatter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "CSS 美化、压缩与括号校验。 完全免费，无需注册。",
+          "en": "Format, minify and balance-check CSS. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-007",
+      "slug": "js-minifier",
+      "category": "developer",
+      "icon": "Zap",
+      "name": {
+        "zh": "JavaScript 压缩",
+        "en": "JS Minifier"
+      },
+      "description": {
+        "zh": "压缩 JavaScript 并对比体积，绝不执行代码。",
+        "en": "Minify JavaScript and compare size. Code is never executed."
+      },
+      "keywords": [
+        "javascript",
+        "minify",
+        "compress",
+        "size"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "JavaScript 压缩 - 在线JavaScript 压缩工具 | ToolBox",
+          "en": "JS Minifier - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "压缩 JavaScript 并对比体积，绝不执行代码。 完全免费，无需注册。",
+          "en": "Minify JavaScript and compare size. Code is never executed. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-008",
+      "slug": "base64",
+      "category": "developer",
+      "icon": "Binary",
+      "name": {
+        "zh": "Base64 编解码",
+        "en": "Base64 Encoder/Decoder"
+      },
+      "description": {
+        "zh": "文本与文件的 Base64 编码解码，完整支持中文。",
+        "en": "Encode and decode Base64 for text and files, UTF-8 safe."
+      },
+      "keywords": [
+        "base64",
+        "encode",
+        "decode",
+        "utf8"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "Base64 编解码 - 在线Base64 编解码工具 | ToolBox",
+          "en": "Base64 Encoder/Decoder - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "文本与文件的 Base64 编码解码，完整支持中文。 完全免费，无需注册。",
+          "en": "Encode and decode Base64 for text and files, UTF-8 safe. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-009",
+      "slug": "url-encoder",
+      "category": "developer",
+      "icon": "Link",
+      "name": {
+        "zh": "URL 编解码",
+        "en": "URL Encoder/Decoder"
+      },
+      "description": {
+        "zh": "URL 与查询参数编码解码，支持中文。",
+        "en": "Encode and decode URLs and query parameters."
+      },
+      "keywords": [
+        "url",
+        "encode",
+        "decode",
+        "uri",
+        "param"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "URL 编解码 - 在线URL 编解码工具 | ToolBox",
+          "en": "URL Encoder/Decoder - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "URL 与查询参数编码解码，支持中文。 完全免费，无需注册。",
+          "en": "Encode and decode URLs and query parameters. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-010",
+      "slug": "unicode-converter",
+      "category": "developer",
+      "icon": "Languages",
+      "name": {
+        "zh": "Unicode 转换",
+        "en": "Unicode Converter"
+      },
+      "description": {
+        "zh": "中文与 \\u 转义序列互转，支持多种格式。",
+        "en": "Convert text to and from \\u escape sequences."
+      },
+      "keywords": [
+        "unicode",
+        "escape",
+        "chinese",
+        "convert"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "Unicode 转换 - 在线Unicode 转换工具 | ToolBox",
+          "en": "Unicode Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "中文与 \\u 转义序列互转，支持多种格式。 完全免费，无需注册。",
+          "en": "Convert text to and from \\u escape sequences. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-011",
+      "slug": "jwt-decoder",
+      "category": "developer",
+      "icon": "KeyRound",
+      "name": {
+        "zh": "JWT 解析",
+        "en": "JWT Decoder"
+      },
+      "description": {
+        "zh": "解析 JWT 头部与载荷并提示过期时间，不验证签名。",
+        "en": "Decode JWT header and payload. Signature is not verified."
+      },
+      "keywords": [
+        "jwt",
+        "token",
+        "decode",
+        "payload"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "JWT 解析 - 在线JWT 解析工具 | ToolBox",
+          "en": "JWT Decoder - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "解析 JWT 头部与载荷并提示过期时间，不验证签名。 完全免费，无需注册。",
+          "en": "Decode JWT header and payload. Signature is not verified. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "DEV-012",
+      "slug": "regex-tester",
+      "category": "developer",
+      "icon": "Regex",
+      "name": {
+        "zh": "正则表达式测试",
+        "en": "Regex Tester"
+      },
+      "description": {
+        "zh": "实时匹配、分组与替换，含超时保护。",
+        "en": "Live matching, groups and replace with timeout protection."
+      },
+      "keywords": [
+        "regex",
+        "test",
+        "match",
+        "replace"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "正则表达式测试 - 在线正则表达式测试工具 | ToolBox",
+          "en": "Regex Tester - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "实时匹配、分组与替换，含超时保护。 完全免费，无需注册。",
+          "en": "Live matching, groups and replace with timeout protection. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-001",
+      "slug": "duplicate-line-remover",
+      "category": "text",
+      "icon": "ListRestart",
+      "name": {
+        "zh": "文本去重",
+        "en": "Duplicate Line Remover"
+      },
+      "description": {
+        "zh": "按行去重并保留首次出现顺序。",
+        "en": "Remove duplicate lines while keeping first-seen order."
+      },
+      "keywords": [
+        "text",
+        "duplicate",
+        "unique",
+        "lines"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文本去重 - 在线文本去重工具 | ToolBox",
+          "en": "Duplicate Line Remover - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "按行去重并保留首次出现顺序。 完全免费，无需注册。",
+          "en": "Remove duplicate lines while keeping first-seen order. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-002",
+      "slug": "text-sorter",
+      "category": "text",
+      "icon": "ListSortAscending",
+      "name": {
+        "zh": "文本排序",
+        "en": "Text Sorter"
+      },
+      "description": {
+        "zh": "按字母、数字或长度排序，支持自然排序。",
+        "en": "Sort lines alphabetically, numerically or by length."
+      },
+      "keywords": [
+        "sort",
+        "order",
+        "natural",
+        "lines"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文本排序 - 在线文本排序工具 | ToolBox",
+          "en": "Text Sorter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "按字母、数字或长度排序，支持自然排序。 完全免费，无需注册。",
+          "en": "Sort lines alphabetically, numerically or by length. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-003",
+      "slug": "find-replace",
+      "category": "text",
+      "icon": "Replace",
+      "name": {
+        "zh": "查找替换",
+        "en": "Find & Replace"
+      },
+      "description": {
+        "zh": "批量查找与替换，支持正则和大小写匹配。",
+        "en": "Batch find and replace with regex and case options."
+      },
+      "keywords": [
+        "replace",
+        "find",
+        "batch",
+        "regex"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "查找替换 - 在线查找替换工具 | ToolBox",
+          "en": "Find & Replace - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "批量查找与替换，支持正则和大小写匹配。 完全免费，无需注册。",
+          "en": "Batch find and replace with regex and case options. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-004",
+      "slug": "empty-line-remover",
+      "category": "text",
+      "icon": "Eraser",
+      "name": {
+        "zh": "空行清理",
+        "en": "Empty Line Remover"
+      },
+      "description": {
+        "zh": "删除空行、多余空格与行首行尾空白。",
+        "en": "Remove blank lines, redundant spaces and trailing whitespace."
+      },
+      "keywords": [
+        "blank",
+        "empty",
+        "trim",
+        "whitespace"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "空行清理 - 在线空行清理工具 | ToolBox",
+          "en": "Empty Line Remover - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "删除空行、多余空格与行首行尾空白。 完全免费，无需注册。",
+          "en": "Remove blank lines, redundant spaces and trailing whitespace. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-005",
+      "slug": "text-counter",
+      "category": "text",
+      "icon": "Type",
+      "name": {
+        "zh": "文本统计",
+        "en": "Text Counter"
+      },
+      "description": {
+        "zh": "统计字符、字数、行数、段落与中英文字符。",
+        "en": "Count characters, words, lines, paragraphs and CJK glyphs."
+      },
+      "keywords": [
+        "count",
+        "characters",
+        "words",
+        "lines"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文本统计 - 在线文本统计工具 | ToolBox",
+          "en": "Text Counter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "统计字符、字数、行数、段落与中英文字符。 完全免费，无需注册。",
+          "en": "Count characters, words, lines, paragraphs and CJK glyphs. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-006",
+      "slug": "text-diff",
+      "category": "text",
+      "icon": "GitPullRequestArrow",
+      "name": {
+        "zh": "文本对比",
+        "en": "Text Diff"
+      },
+      "description": {
+        "zh": "逐行对比两段文本并汇总差异。",
+        "en": "Compare two texts line by line with a change summary."
+      },
+      "keywords": [
+        "diff",
+        "compare",
+        "text",
+        "lines"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文本对比 - 在线文本对比工具 | ToolBox",
+          "en": "Text Diff - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "逐行对比两段文本并汇总差异。 完全免费，无需注册。",
+          "en": "Compare two texts line by line with a change summary. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-007",
+      "slug": "case-converter",
+      "category": "text",
+      "icon": "CaseSensitive",
+      "name": {
+        "zh": "大小写转换",
+        "en": "Case Converter"
+      },
+      "description": {
+        "zh": "大写、小写、首字母与驼峰命名转换。",
+        "en": "Convert to upper, lower, title, camel or snake case."
+      },
+      "keywords": [
+        "case",
+        "upper",
+        "lower",
+        "camel",
+        "snake"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "大小写转换 - 在线大小写转换工具 | ToolBox",
+          "en": "Case Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "大写、小写、首字母与驼峰命名转换。 完全免费，无需注册。",
+          "en": "Convert to upper, lower, title, camel or snake case. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-008",
+      "slug": "punctuation-converter",
+      "category": "text",
+      "icon": "Languages",
+      "name": {
+        "zh": "标点转换",
+        "en": "Punctuation Converter"
+      },
+      "description": {
+        "zh": "中英文标点与全角半角互转。",
+        "en": "Convert between CJK and ASCII punctuation and full-width forms."
+      },
+      "keywords": [
+        "punctuation",
+        "fullwidth",
+        "cjk",
+        "convert"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "标点转换 - 在线标点转换工具 | ToolBox",
+          "en": "Punctuation Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "中英文标点与全角半角互转。 完全免费，无需注册。",
+          "en": "Convert between CJK and ASCII punctuation and full-width forms. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "TXT-009",
+      "slug": "text-joiner-splitter",
+      "category": "text",
+      "icon": "Split",
+      "name": {
+        "zh": "文本合并拆分",
+        "en": "Text Joiner/Splitter"
+      },
+      "description": {
+        "zh": "按行、分隔符合并或拆分文本。",
+        "en": "Join or split text by lines and custom delimiters."
+      },
+      "keywords": [
+        "join",
+        "split",
+        "delimiter",
+        "lines"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文本合并拆分 - 在线文本合并拆分工具 | ToolBox",
+          "en": "Text Joiner/Splitter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "按行、分隔符合并或拆分文本。 完全免费，无需注册。",
+          "en": "Join or split text by lines and custom delimiters. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-001",
+      "slug": "pdf-merge",
+      "category": "files",
+      "icon": "Merge",
+      "name": {
+        "zh": "PDF 合并",
+        "en": "PDF Merger"
+      },
+      "description": {
+        "zh": "在本地合并多个 PDF 并调整顺序。",
+        "en": "Merge multiple PDFs locally and reorder them."
+      },
+      "keywords": [
+        "pdf",
+        "merge",
+        "combine"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "PDF 合并 - 在线PDF 合并工具 | ToolBox",
+          "en": "PDF Merger - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "在本地合并多个 PDF 并调整顺序。 完全免费，无需注册。",
+          "en": "Merge multiple PDFs locally and reorder them. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-002",
+      "slug": "pdf-split",
+      "category": "files",
+      "icon": "Scissors",
+      "name": {
+        "zh": "PDF 拆分",
+        "en": "PDF Splitter"
+      },
+      "description": {
+        "zh": "按页码或范围拆分 PDF 并打包下载。",
+        "en": "Split a PDF by page ranges and download as a zip."
+      },
+      "keywords": [
+        "pdf",
+        "split",
+        "pages"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "PDF 拆分 - 在线PDF 拆分工具 | ToolBox",
+          "en": "PDF Splitter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "按页码或范围拆分 PDF 并打包下载。 完全免费，无需注册。",
+          "en": "Split a PDF by page ranges and download as a zip. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-003",
+      "slug": "pdf-to-image",
+      "category": "files",
+      "icon": "FileImage",
+      "name": {
+        "zh": "PDF 转图片",
+        "en": "PDF to Image"
+      },
+      "description": {
+        "zh": "把 PDF 页面渲染为 PNG 或 JPEG 图片。",
+        "en": "Render PDF pages to PNG or JPEG images."
+      },
+      "keywords": [
+        "pdf",
+        "image",
+        "png",
+        "jpeg",
+        "render"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "PDF 转图片 - 在线PDF 转图片工具 | ToolBox",
+          "en": "PDF to Image - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "把 PDF 页面渲染为 PNG 或 JPEG 图片。 完全免费，无需注册。",
+          "en": "Render PDF pages to PNG or JPEG images. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-004",
+      "slug": "image-to-pdf",
+      "category": "files",
+      "icon": "FileUp",
+      "name": {
+        "zh": "图片转 PDF",
+        "en": "Image to PDF"
+      },
+      "description": {
+        "zh": "把多张图片按顺序合成为 PDF。",
+        "en": "Combine images into a single PDF with page sizing."
+      },
+      "keywords": [
+        "image",
+        "pdf",
+        "combine",
+        "convert"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片转 PDF - 在线图片转 PDF工具 | ToolBox",
+          "en": "Image to PDF - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "把多张图片按顺序合成为 PDF。 完全免费，无需注册。",
+          "en": "Combine images into a single PDF with page sizing. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-005",
+      "slug": "csv-excel-converter",
+      "category": "files",
+      "icon": "FileSpreadsheet",
+      "name": {
+        "zh": "CSV/Excel 转换",
+        "en": "CSV Excel Converter"
+      },
+      "description": {
+        "zh": "CSV 与 XLSX 双向转换，支持中文与 BOM。",
+        "en": "Convert between CSV and XLSX with UTF-8/BOM handling."
+      },
+      "keywords": [
+        "csv",
+        "excel",
+        "xlsx",
+        "convert"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "CSV/Excel 转换 - 在线CSV/Excel 转换工具 | ToolBox",
+          "en": "CSV Excel Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "CSV 与 XLSX 双向转换，支持中文与 BOM。 完全免费，无需注册。",
+          "en": "Convert between CSV and XLSX with UTF-8/BOM handling. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-006",
+      "slug": "file-hash",
+      "category": "files",
+      "icon": "FingerprintPattern",
+      "name": {
+        "zh": "文件哈希",
+        "en": "File Hash Generator"
+      },
+      "description": {
+        "zh": "分块计算文件的 SHA-1/256/384/512。",
+        "en": "Stream-hash files with SHA-1/256/384/512 in chunks."
+      },
+      "keywords": [
+        "hash",
+        "sha256",
+        "file",
+        "checksum"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文件哈希 - 在线文件哈希工具 | ToolBox",
+          "en": "File Hash Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "分块计算文件的 SHA-1/256/384/512。 完全免费，无需注册。",
+          "en": "Stream-hash files with SHA-1/256/384/512 in chunks. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-007",
+      "slug": "file-info",
+      "category": "files",
+      "icon": "FileText",
+      "name": {
+        "zh": "文件信息",
+        "en": "File Information"
+      },
+      "description": {
+        "zh": "查看文件大小、类型、后缀与修改时间。",
+        "en": "Inspect file size, MIME type, extension and modified time."
+      },
+      "keywords": [
+        "file",
+        "size",
+        "mime",
+        "metadata"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文件信息 - 在线文件信息工具 | ToolBox",
+          "en": "File Information - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "查看文件大小、类型、后缀与修改时间。 完全免费，无需注册。",
+          "en": "Inspect file size, MIME type, extension and modified time. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "FILE-008",
+      "slug": "file-encoding-converter",
+      "category": "files",
+      "icon": "FileType",
+      "name": {
+        "zh": "文件编码转换",
+        "en": "File Encoding Converter"
+      },
+      "description": {
+        "zh": "检测并转换 UTF-8、UTF-8 BOM 与 UTF-16 编码。",
+        "en": "Detect and convert UTF-8, UTF-8 BOM and UTF-16 text."
+      },
+      "keywords": [
+        "encoding",
+        "utf8",
+        "utf16",
+        "bom"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文件编码转换 - 在线文件编码转换工具 | ToolBox",
+          "en": "File Encoding Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "检测并转换 UTF-8、UTF-8 BOM 与 UTF-16 编码。 完全免费，无需注册。",
+          "en": "Detect and convert UTF-8, UTF-8 BOM and UTF-16 text. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-001",
+      "slug": "image-compressor",
+      "category": "images",
+      "icon": "ImageDown",
+      "name": {
+        "zh": "图片压缩",
+        "en": "Image Compressor"
+      },
+      "description": {
+        "zh": "在浏览器内压缩 JPG、PNG、WebP 并对比体积。",
+        "en": "Compress JPG, PNG and WebP in-browser with size comparison."
+      },
+      "keywords": [
+        "image",
+        "compress",
+        "jpeg",
+        "webp"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片压缩 - 在线图片压缩工具 | ToolBox",
+          "en": "Image Compressor - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "在浏览器内压缩 JPG、PNG、WebP 并对比体积。 完全免费，无需注册。",
+          "en": "Compress JPG, PNG and WebP in-browser with size comparison. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-002",
+      "slug": "image-cropper",
+      "category": "images",
+      "icon": "Crop",
+      "name": {
+        "zh": "图片裁剪",
+        "en": "Image Cropper"
+      },
+      "description": {
+        "zh": "自由或按固定比例裁剪图片。",
+        "en": "Crop images freely or with a fixed aspect ratio."
+      },
+      "keywords": [
+        "image",
+        "crop",
+        "ratio"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片裁剪 - 在线图片裁剪工具 | ToolBox",
+          "en": "Image Cropper - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "自由或按固定比例裁剪图片。 完全免费，无需注册。",
+          "en": "Crop images freely or with a fixed aspect ratio. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-003",
+      "slug": "image-resizer",
+      "category": "images",
+      "icon": "Maximize2",
+      "name": {
+        "zh": "图片尺寸调整",
+        "en": "Image Resizer"
+      },
+      "description": {
+        "zh": "按比例或自定义分辨率调整图片尺寸。",
+        "en": "Resize images by ratio or explicit dimensions."
+      },
+      "keywords": [
+        "image",
+        "resize",
+        "scale"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片尺寸调整 - 在线图片尺寸调整工具 | ToolBox",
+          "en": "Image Resizer - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "按比例或自定义分辨率调整图片尺寸。 完全免费，无需注册。",
+          "en": "Resize images by ratio or explicit dimensions. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-004",
+      "slug": "image-converter",
+      "category": "images",
+      "icon": "Image",
+      "name": {
+        "zh": "图片格式转换",
+        "en": "Image Converter"
+      },
+      "description": {
+        "zh": "JPG、PNG、WebP 之间互相转换。",
+        "en": "Convert between JPG, PNG and WebP."
+      },
+      "keywords": [
+        "image",
+        "convert",
+        "jpg",
+        "png",
+        "webp"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片格式转换 - 在线图片格式转换工具 | ToolBox",
+          "en": "Image Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "JPG、PNG、WebP 之间互相转换。 完全免费，无需注册。",
+          "en": "Convert between JPG, PNG and WebP. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-005",
+      "slug": "image-base64",
+      "category": "images",
+      "icon": "Binary",
+      "name": {
+        "zh": "图片 Base64",
+        "en": "Image Base64 Converter"
+      },
+      "description": {
+        "zh": "图片与 Base64 Data URL 双向转换。",
+        "en": "Convert images to and from Base64 data URLs."
+      },
+      "keywords": [
+        "image",
+        "base64",
+        "dataurl"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片 Base64 - 在线图片 Base64工具 | ToolBox",
+          "en": "Image Base64 Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "图片与 Base64 Data URL 双向转换。 完全免费，无需注册。",
+          "en": "Convert images to and from Base64 data URLs. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-006",
+      "slug": "exif-viewer",
+      "category": "images",
+      "icon": "Eye",
+      "name": {
+        "zh": "EXIF 查看",
+        "en": "EXIF Viewer"
+      },
+      "description": {
+        "zh": "读取 JPEG 的 EXIF 元数据并提示位置隐私。",
+        "en": "Read EXIF metadata from JPEGs and warn about GPS data."
+      },
+      "keywords": [
+        "exif",
+        "metadata",
+        "gps",
+        "camera"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "EXIF 查看 - 在线EXIF 查看工具 | ToolBox",
+          "en": "EXIF Viewer - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "读取 JPEG 的 EXIF 元数据并提示位置隐私。 完全免费，无需注册。",
+          "en": "Read EXIF metadata from JPEGs and warn about GPS data. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "IMG-007",
+      "slug": "color-extractor",
+      "category": "images",
+      "icon": "Palette",
+      "name": {
+        "zh": "图片颜色提取",
+        "en": "Color Extractor"
+      },
+      "description": {
+        "zh": "提取图片主色调色板并输出 HEX/RGB。",
+        "en": "Extract a dominant color palette with HEX and RGB."
+      },
+      "keywords": [
+        "color",
+        "palette",
+        "extract",
+        "hex"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "图片颜色提取 - 在线图片颜色提取工具 | ToolBox",
+          "en": "Color Extractor - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "提取图片主色调色板并输出 HEX/RGB。 完全免费，无需注册。",
+          "en": "Extract a dominant color palette with HEX and RGB. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-001",
+      "slug": "ip-lookup",
+      "category": "network",
+      "icon": "Globe",
+      "name": {
+        "zh": "IP 查询",
+        "en": "IP Lookup"
+      },
+      "description": {
+        "zh": "查询公网 IP 与归属地，依赖公共 API。",
+        "en": "Look up your public IP and location via a public API."
+      },
+      "keywords": [
+        "ip",
+        "address",
+        "geo",
+        "public"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "external-api",
+        "description": {
+          "zh": "该工具需要调用第三方接口，查询内容会发送给对应服务商。",
+          "en": "This tool calls a third-party API, so your query is sent to that provider."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "IP 查询 - 在线IP 查询工具 | ToolBox",
+          "en": "IP Lookup - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "查询公网 IP 与归属地，依赖公共 API。 完全免费，无需注册。",
+          "en": "Look up your public IP and location via a public API. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-002",
+      "slug": "dns-lookup",
+      "category": "network",
+      "icon": "Network",
+      "name": {
+        "zh": "DNS 查询",
+        "en": "DNS Lookup"
+      },
+      "description": {
+        "zh": "通过 DNS over HTTPS 查询 A/AAAA/MX/TXT/NS/CNAME。",
+        "en": "Query A/AAAA/MX/TXT/NS/CNAME over DNS-over-HTTPS."
+      },
+      "keywords": [
+        "dns",
+        "record",
+        "doh",
+        "a",
+        "aaaa",
+        "mx"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "external-api",
+        "description": {
+          "zh": "该工具需要调用第三方接口，查询内容会发送给对应服务商。",
+          "en": "This tool calls a third-party API, so your query is sent to that provider."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "DNS 查询 - 在线DNS 查询工具 | ToolBox",
+          "en": "DNS Lookup - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "通过 DNS over HTTPS 查询 A/AAAA/MX/TXT/NS/CNAME。 完全免费，无需注册。",
+          "en": "Query A/AAAA/MX/TXT/NS/CNAME over DNS-over-HTTPS. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-003",
+      "slug": "whois-lookup",
+      "category": "network",
+      "icon": "FileSearch",
+      "name": {
+        "zh": "Whois 查询",
+        "en": "Whois Lookup"
+      },
+      "description": {
+        "zh": "查询域名注册信息，需要服务器代理。",
+        "en": "Look up domain registration data. Requires a proxy backend."
+      },
+      "keywords": [
+        "whois",
+        "domain",
+        "registrar"
+      ],
+      "status": "planned",
+      "privacy": {
+        "mode": "external-api",
+        "description": {
+          "zh": "该工具需要调用第三方接口，查询内容会发送给对应服务商。",
+          "en": "This tool calls a third-party API, so your query is sent to that provider."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "Whois 查询 - 在线Whois 查询工具 | ToolBox",
+          "en": "Whois Lookup - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "查询域名注册信息，需要服务器代理。 完全免费，无需注册。",
+          "en": "Look up domain registration data. Requires a proxy backend. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-004",
+      "slug": "http-status-checker",
+      "category": "network",
+      "icon": "Activity",
+      "name": {
+        "zh": "HTTP 状态查询",
+        "en": "HTTP Status Checker"
+      },
+      "description": {
+        "zh": "检查 HTTP 状态码，受浏览器跨域限制。",
+        "en": "Check HTTP status codes within browser CORS limits."
+      },
+      "keywords": [
+        "http",
+        "status",
+        "response"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "external-api",
+        "description": {
+          "zh": "该工具需要调用第三方接口，查询内容会发送给对应服务商。",
+          "en": "This tool calls a third-party API, so your query is sent to that provider."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "HTTP 状态查询 - 在线HTTP 状态查询工具 | ToolBox",
+          "en": "HTTP Status Checker - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "检查 HTTP 状态码，受浏览器跨域限制。 完全免费，无需注册。",
+          "en": "Check HTTP status codes within browser CORS limits. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-005",
+      "slug": "redirect-checker",
+      "category": "network",
+      "icon": "ArrowRightLeft",
+      "name": {
+        "zh": "URL 跳转查询",
+        "en": "Redirect Checker"
+      },
+      "description": {
+        "zh": "查看重定向链，受浏览器跨域限制。",
+        "en": "Inspect redirect chains within browser CORS limits."
+      },
+      "keywords": [
+        "redirect",
+        "url",
+        "chain"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "external-api",
+        "description": {
+          "zh": "该工具需要调用第三方接口，查询内容会发送给对应服务商。",
+          "en": "This tool calls a third-party API, so your query is sent to that provider."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "URL 跳转查询 - 在线URL 跳转查询工具 | ToolBox",
+          "en": "Redirect Checker - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "查看重定向链，受浏览器跨域限制。 完全免费，无需注册。",
+          "en": "Inspect redirect chains within browser CORS limits. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-006",
+      "slug": "user-agent-parser",
+      "category": "network",
+      "icon": "Monitor",
+      "name": {
+        "zh": "UA 解析",
+        "en": "User Agent Parser"
+      },
+      "description": {
+        "zh": "解析当前浏览器的 UA，识别系统与设备。",
+        "en": "Parse the current browser user agent, OS and device."
+      },
+      "keywords": [
+        "user-agent",
+        "browser",
+        "device"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "UA 解析 - 在线UA 解析工具 | ToolBox",
+          "en": "User Agent Parser - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "解析当前浏览器的 UA，识别系统与设备。 完全免费，无需注册。",
+          "en": "Parse the current browser user agent, OS and device. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "NET-007",
+      "slug": "ssl-certificate-checker",
+      "category": "network",
+      "icon": "ShieldCheck",
+      "name": {
+        "zh": "SSL 证书查询",
+        "en": "SSL Certificate Checker"
+      },
+      "description": {
+        "zh": "查看证书信息，需要后端代理才能可靠查询。",
+        "en": "Inspect TLS certificates. Requires a proxy to be reliable."
+      },
+      "keywords": [
+        "ssl",
+        "tls",
+        "certificate"
+      ],
+      "status": "planned",
+      "privacy": {
+        "mode": "external-api",
+        "description": {
+          "zh": "该工具需要调用第三方接口，查询内容会发送给对应服务商。",
+          "en": "This tool calls a third-party API, so your query is sent to that provider."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "SSL 证书查询 - 在线SSL 证书查询工具 | ToolBox",
+          "en": "SSL Certificate Checker - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "查看证书信息，需要后端代理才能可靠查询。 完全免费，无需注册。",
+          "en": "Inspect TLS certificates. Requires a proxy to be reliable. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "CALC-001",
+      "slug": "scientific-calculator",
+      "category": "calculator",
+      "icon": "Calculator",
+      "name": {
+        "zh": "科学计算器",
+        "en": "Scientific Calculator"
+      },
+      "description": {
+        "zh": "安全解析数学表达式，支持常用科学函数。",
+        "en": "Evaluate math expressions safely with scientific functions."
+      },
+      "keywords": [
+        "calculator",
+        "math",
+        "expression",
+        "sin"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "科学计算器 - 在线科学计算器工具 | ToolBox",
+          "en": "Scientific Calculator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "安全解析数学表达式，支持常用科学函数。 完全免费，无需注册。",
+          "en": "Evaluate math expressions safely with scientific functions. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "CALC-002",
+      "slug": "date-calculator",
+      "category": "calculator",
+      "icon": "CalendarDays",
+      "name": {
+        "zh": "日期计算器",
+        "en": "Date Calculator"
+      },
+      "description": {
+        "zh": "日期差、日期加减与工作日计算。",
+        "en": "Date differences, add/subtract and working-day math."
+      },
+      "keywords": [
+        "date",
+        "difference",
+        "add",
+        "business-day"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "日期计算器 - 在线日期计算器工具 | ToolBox",
+          "en": "Date Calculator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "日期差、日期加减与工作日计算。 完全免费，无需注册。",
+          "en": "Date differences, add/subtract and working-day math. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "CALC-003",
+      "slug": "timestamp-converter",
+      "category": "calculator",
+      "icon": "Clock",
+      "name": {
+        "zh": "时间戳转换",
+        "en": "Timestamp Converter"
+      },
+      "description": {
+        "zh": "秒/毫秒时间戳与日期互转，支持 UTC 与本地时区。",
+        "en": "Convert second/millisecond timestamps to dates in UTC or local."
+      },
+      "keywords": [
+        "timestamp",
+        "unix",
+        "date",
+        "utc"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "时间戳转换 - 在线时间戳转换工具 | ToolBox",
+          "en": "Timestamp Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "秒/毫秒时间戳与日期互转，支持 UTC 与本地时区。 完全免费，无需注册。",
+          "en": "Convert second/millisecond timestamps to dates in UTC or local. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "CALC-004",
+      "slug": "unit-converter",
+      "category": "calculator",
+      "icon": "Ruler",
+      "name": {
+        "zh": "单位换算",
+        "en": "Unit Converter"
+      },
+      "description": {
+        "zh": "长度、重量、温度、面积、体积与速度换算。",
+        "en": "Convert length, weight, temperature, area, volume and speed."
+      },
+      "keywords": [
+        "unit",
+        "length",
+        "weight",
+        "temperature"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "单位换算 - 在线单位换算工具 | ToolBox",
+          "en": "Unit Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "长度、重量、温度、面积、体积与速度换算。 完全免费，无需注册。",
+          "en": "Convert length, weight, temperature, area, volume and speed. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "CALC-005",
+      "slug": "number-base-converter",
+      "category": "calculator",
+      "icon": "Hash",
+      "name": {
+        "zh": "进制转换",
+        "en": "Number Base Converter"
+      },
+      "description": {
+        "zh": "二进制、八进制、十进制与十六进制互转。",
+        "en": "Convert between binary, octal, decimal and hexadecimal."
+      },
+      "keywords": [
+        "base",
+        "binary",
+        "octal",
+        "hex",
+        "decimal"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "进制转换 - 在线进制转换工具 | ToolBox",
+          "en": "Number Base Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "二进制、八进制、十进制与十六进制互转。 完全免费，无需注册。",
+          "en": "Convert between binary, octal, decimal and hexadecimal. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "CALC-006",
+      "slug": "file-size-converter",
+      "category": "calculator",
+      "icon": "HardDrive",
+      "name": {
+        "zh": "文件大小换算",
+        "en": "File Size Converter"
+      },
+      "description": {
+        "zh": "B/KB/MB/GB/TB 换算，区分十进制与二进制。",
+        "en": "Convert B/KB/MB/GB/TB with decimal and binary units."
+      },
+      "keywords": [
+        "file",
+        "size",
+        "kb",
+        "mb",
+        "gb"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文件大小换算 - 在线文件大小换算工具 | ToolBox",
+          "en": "File Size Converter - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "B/KB/MB/GB/TB 换算，区分十进制与二进制。 完全免费，无需注册。",
+          "en": "Convert B/KB/MB/GB/TB with decimal and binary units. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "GEN-001",
+      "slug": "password-generator",
+      "category": "generator",
+      "icon": "KeyRound",
+      "name": {
+        "zh": "密码生成器",
+        "en": "Password Generator"
+      },
+      "description": {
+        "zh": "使用加密安全随机数生成可定制密码。",
+        "en": "Generate customizable passwords with a CSPRNG."
+      },
+      "keywords": [
+        "password",
+        "generate",
+        "secure",
+        "random"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "密码生成器 - 在线密码生成器工具 | ToolBox",
+          "en": "Password Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "使用加密安全随机数生成可定制密码。 完全免费，无需注册。",
+          "en": "Generate customizable passwords with a CSPRNG. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "GEN-002",
+      "slug": "uuid-generator",
+      "category": "generator",
+      "icon": "FingerprintPattern",
+      "name": {
+        "zh": "UUID 生成器",
+        "en": "UUID Generator"
+      },
+      "description": {
+        "zh": "批量生成 UUID v4。",
+        "en": "Generate UUID v4 values in bulk."
+      },
+      "keywords": [
+        "uuid",
+        "v4",
+        "generate",
+        "guid"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "UUID 生成器 - 在线UUID 生成器工具 | ToolBox",
+          "en": "UUID Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "批量生成 UUID v4。 完全免费，无需注册。",
+          "en": "Generate UUID v4 values in bulk. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "GEN-003",
+      "slug": "random-number",
+      "category": "generator",
+      "icon": "Dices",
+      "name": {
+        "zh": "随机数字",
+        "en": "Random Number Generator"
+      },
+      "description": {
+        "zh": "在区间内生成不重复的加密安全随机整数。",
+        "en": "Generate cryptographically secure random integers in a range."
+      },
+      "keywords": [
+        "random",
+        "number",
+        "integer"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "随机数字 - 在线随机数字工具 | ToolBox",
+          "en": "Random Number Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "在区间内生成不重复的加密安全随机整数。 完全免费，无需注册。",
+          "en": "Generate cryptographically secure random integers in a range. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "GEN-004",
+      "slug": "random-string",
+      "category": "generator",
+      "icon": "Shuffle",
+      "name": {
+        "zh": "随机字符串",
+        "en": "Random String Generator"
+      },
+      "description": {
+        "zh": "按字符集生成随机字符串。",
+        "en": "Generate random strings from a chosen charset."
+      },
+      "keywords": [
+        "random",
+        "string",
+        "charset"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "随机字符串 - 在线随机字符串工具 | ToolBox",
+          "en": "Random String Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "按字符集生成随机字符串。 完全免费，无需注册。",
+          "en": "Generate random strings from a chosen charset. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "GEN-005",
+      "slug": "qrcode-generator",
+      "category": "generator",
+      "icon": "QrCode",
+      "name": {
+        "zh": "二维码生成器",
+        "en": "QR Code Generator"
+      },
+      "description": {
+        "zh": "生成文本或链接二维码并下载 PNG。",
+        "en": "Generate QR codes for text or URLs and download PNG."
+      },
+      "keywords": [
+        "qrcode",
+        "qr",
+        "generator",
+        "url"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "二维码生成器 - 在线二维码生成器工具 | ToolBox",
+          "en": "QR Code Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "生成文本或链接二维码并下载 PNG。 完全免费，无需注册。",
+          "en": "Generate QR codes for text or URLs and download PNG. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "GEN-006",
+      "slug": "random-color",
+      "category": "generator",
+      "icon": "Palette",
+      "name": {
+        "zh": "颜色生成器",
+        "en": "Random Color Generator"
+      },
+      "description": {
+        "zh": "生成随机 HEX/RGB/HSL 颜色与配色。",
+        "en": "Generate random HEX/RGB/HSL colors and palettes."
+      },
+      "keywords": [
+        "color",
+        "random",
+        "hex",
+        "rgb",
+        "hsl"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "颜色生成器 - 在线颜色生成器工具 | ToolBox",
+          "en": "Random Color Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "生成随机 HEX/RGB/HSL 颜色与配色。 完全免费，无需注册。",
+          "en": "Generate random HEX/RGB/HSL colors and palettes. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "SEC-001",
+      "slug": "hash-generator",
+      "category": "security",
+      "icon": "FingerprintPattern",
+      "name": {
+        "zh": "Hash 计算器",
+        "en": "Hash Generator"
+      },
+      "description": {
+        "zh": "计算文本的 SHA-1/256/384/512 哈希。",
+        "en": "Compute SHA-1/256/384/512 hashes of text."
+      },
+      "keywords": [
+        "hash",
+        "sha256",
+        "sha512",
+        "digest"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "Hash 计算器 - 在线Hash 计算器工具 | ToolBox",
+          "en": "Hash Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "计算文本的 SHA-1/256/384/512 哈希。 完全免费，无需注册。",
+          "en": "Compute SHA-1/256/384/512 hashes of text. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "SEC-002",
+      "slug": "hmac-generator",
+      "category": "security",
+      "icon": "BadgeCheck",
+      "name": {
+        "zh": "HMAC 计算器",
+        "en": "HMAC Generator"
+      },
+      "description": {
+        "zh": "使用自定义密钥计算 HMAC-SHA 系列签名。",
+        "en": "Compute HMAC-SHA signatures with a custom key."
+      },
+      "keywords": [
+        "hmac",
+        "sha256",
+        "signature",
+        "key"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "HMAC 计算器 - 在线HMAC 计算器工具 | ToolBox",
+          "en": "HMAC Generator - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "使用自定义密钥计算 HMAC-SHA 系列签名。 完全免费，无需注册。",
+          "en": "Compute HMAC-SHA signatures with a custom key. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "SEC-003",
+      "slug": "aes-encrypt-decrypt",
+      "category": "security",
+      "icon": "Lock",
+      "name": {
+        "zh": "AES 加解密",
+        "en": "AES Encrypt/Decrypt"
+      },
+      "description": {
+        "zh": "AES-GCM 加密解密，密钥与数据不离开浏览器。",
+        "en": "AES-GCM encryption that never leaves your browser."
+      },
+      "keywords": [
+        "aes",
+        "gcm",
+        "encrypt",
+        "decrypt"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "AES 加解密 - 在线AES 加解密工具 | ToolBox",
+          "en": "AES Encrypt/Decrypt - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "AES-GCM 加密解密，密钥与数据不离开浏览器。 完全免费，无需注册。",
+          "en": "AES-GCM encryption that never leaves your browser. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "SEC-004",
+      "slug": "password-strength",
+      "category": "security",
+      "icon": "ShieldCheck",
+      "name": {
+        "zh": "密码强度检测",
+        "en": "Password Strength Checker"
+      },
+      "description": {
+        "zh": "评估密码强度与常见弱点，本地分析。",
+        "en": "Estimate password strength and weaknesses locally."
+      },
+      "keywords": [
+        "password",
+        "strength",
+        "entropy"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "密码强度检测 - 在线密码强度检测工具 | ToolBox",
+          "en": "Password Strength Checker - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "评估密码强度与常见弱点，本地分析。 完全免费，无需注册。",
+          "en": "Estimate password strength and weaknesses locally. Free, no sign-up required."
+        }
+      }
+    },
+    {
+      "id": "SEC-005",
+      "slug": "text-masking",
+      "category": "security",
+      "icon": "EyeOff",
+      "name": {
+        "zh": "文本脱敏",
+        "en": "Text Masking Tool"
+      },
+      "description": {
+        "zh": "对手机号、邮箱和身份证号做批量脱敏。",
+        "en": "Mask phone numbers, emails and IDs in bulk."
+      },
+      "keywords": [
+        "mask",
+        "redact",
+        "phone",
+        "email"
+      ],
+      "status": "available",
+      "privacy": {
+        "mode": "local",
+        "description": {
+          "zh": "全部处理在你的浏览器本地完成，数据不会上传。",
+          "en": "All processing happens in your browser. No data is uploaded."
+        }
+      },
+      "seo": {
+        "title": {
+          "zh": "文本脱敏 - 在线文本脱敏工具 | ToolBox",
+          "en": "Text Masking Tool - Free Online Tool | ToolBox"
+        },
+        "description": {
+          "zh": "对手机号、邮箱和身份证号做批量脱敏。 完全免费，无需注册。",
+          "en": "Mask phone numbers, emails and IDs in bulk. Free, no sign-up required."
+        }
+      }
+    }
+  ]
+}

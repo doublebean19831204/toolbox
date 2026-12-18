@@ -1,0 +1,70 @@
+/* Design tokens — single source of truth for the visual system. */
+:root {
+  --tb-bg: #080b10;
+  --tb-bg-alt: #0d121a;
+  --tb-surface: #111923;
+  --tb-input: #090e14;
+  --tb-border: #24313d;
+  --tb-border-strong: #33465a;
+
+  --tb-accent: #39ff88;
+  --tb-accent-dim: #23b865;
+    --tb-accent-strong: #6affab;
+    --tb-accent-ink: #04170d;
+  --tb-cyan: #00e5ff;
+  --tb-violet: #a78bfa;
+  --tb-warn: #fbbf24;
+  --tb-danger: #ff5263;
+
+  --tb-text: #e6edf3;
+  --tb-text-dim: #8b9aa9;
+
+  --tb-radius: 6px;
+  --tb-radius-lg: 10px;
+  --tb-gap: 16px;
+  --tb-maxw: 1200px;
+
+  --tb-font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, 'SFMono-Regular',
+      Consolas, 'Liberation Mono', 'Noto Sans Mono CJK SC', 'Microsoft YaHei', monospace;
+  --tb-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+
+  --tb-glow-accent: 0 0 0 1px rgba(57, 255, 136, 0.35), 0 0 12px rgba(57, 255, 136, 0.18);
+  --tb-glow-cyan: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 12px rgba(0, 229, 255, 0.16);
+
+  --tb-grid: rgba(36, 49, 61, 0.55);
+  --tb-scanline: rgba(57, 255, 136, 0.035);
+  --tb-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Light theme keeps identical token names so components never branch on theme. */
+:root[data-theme='light'] {
+  --tb-bg: #f6f8fa;
+  --tb-bg-alt: #ffffff;
+  --tb-surface: #ffffff;
+  --tb-input: #f2f5f8;
+  --tb-border: #d5dee7;
+  --tb-border-strong: #b6c4d2;
+
+  /* Light theme text colours must clear WCAG AA (4.5:1) on the light surfaces.
+       The previous accent (#0f9d58) measured 3.30:1 on --tb-bg and 3.51:1 on
+       white, which failed the visual-regression contrast gate. */
+    --tb-accent: #0b7a44;
+    --tb-accent-dim: #096234;
+    --tb-accent-strong: #0a6b3c;
+    --tb-accent-ink: #ffffff;
+  --tb-cyan: #0b7fa8;
+  --tb-violet: #6d4fd1;
+  --tb-warn: #a86500;
+  --tb-danger: #c62839;
+
+  --tb-text: #10161d;
+  --tb-text-dim: #55636f;
+
+  --tb-glow-accent: 0 0 0 1px rgba(15, 157, 88, 0.35);
+  --tb-glow-cyan: 0 0 0 1px rgba(11, 127, 168, 0.32);
+
+  --tb-grid: rgba(182, 196, 210, 0.5);
+  --tb-scanline: transparent;
+  --tb-shadow: 0 10px 26px rgba(16, 22, 29, 0.1);
+}
