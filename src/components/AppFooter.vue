@@ -13,10 +13,17 @@ const counts = countByStatus()
   <footer class="ftr">
     <div class="tb-container ftr__inner">
       <div class="ftr__brand">
-        <div class="ftr__logo">
-          <span class="ftr__mark">▚</span> {{ t('brand.name') }}
-        </div>
-        <p class="ftr__tag">{{ t('brand.tagline') }}</p>
+        <RouterLink :to="`/${settings.locale}/`" class="ftr__logo">
+          <span class="ftr__mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+              <rect x="1" y="1" width="8" height="8" rx="2" fill="currentColor" />
+              <rect x="11" y="1" width="8" height="8" rx="2" fill="currentColor" opacity=".38" />
+              <rect x="1" y="11" width="8" height="8" rx="2" fill="currentColor" opacity=".38" />
+              <rect x="11" y="11" width="8" height="8" rx="2" fill="currentColor" />
+            </svg>
+          </span>
+          {{ t('brand.name') }}
+        </RouterLink>
         <p class="ftr__note">{{ t('footer.builtWith') }}</p>
         <p class="ftr__stat">
           {{ counts.available }} / {{ counts.available + counts.planned + counts.disabled }}
@@ -34,7 +41,11 @@ const counts = countByStatus()
 
       <nav class="ftr__col">
         <h2>{{ t('footer.resources') }}</h2>
-        <RouterLink v-for="category in categories" :key="category.id" :to="`/${settings.locale}/tools/${category.id}/`">
+        <RouterLink
+          v-for="category in categories"
+          :key="category.id"
+          :to="`/${settings.locale}/tools/${category.id}/`"
+        >
           {{ category.name[settings.locale] }}
         </RouterLink>
       </nav>
@@ -49,100 +60,118 @@ const counts = countByStatus()
 
     <div class="tb-container ftr__bottom">
       <span>© {{ new Date().getFullYear() }} {{ t('brand.name') }}</span>
-      <span class="ftr__mono">TOOLS WITHOUT LIMITS.</span>
+      <span class="ftr__loc">{{ settings.locale === 'zh' ? '本地运行 · 不上传数据' : 'Local-first · Nothing uploaded' }}</span>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .ftr {
-  margin-top: 64px;
+  margin-top: 96px;
   border-top: 1px solid var(--tb-border);
   background: var(--tb-bg-alt);
 }
 
 .ftr__inner {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 28px;
-  padding-block: 36px 28px;
+  grid-template-columns: 1.7fr repeat(3, 1fr);
+  gap: 40px;
+  padding-block: 48px 40px;
 }
 
+/* ---- brand column ---- */
 .ftr__logo {
-  font-family: var(--tb-font-mono);
-  font-size: 15px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--tb-text);
+  font-size: var(--tb-text-base);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.ftr__logo:hover {
+  text-decoration: none;
 }
 
 .ftr__mark {
-  color: var(--tb-accent);
-}
-
-.ftr__tag {
-  margin: 6px 0 10px;
-  font-family: var(--tb-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  display: grid;
+  place-items: center;
   color: var(--tb-accent);
 }
 
 .ftr__note,
 .ftr__stat {
-  margin: 4px 0;
-  font-size: 12px;
+  margin-top: 10px;
   color: var(--tb-text-dim);
+  font-size: var(--tb-text-xs);
+  line-height: 1.6;
 }
 
+/* ---- link columns ---- */
 .ftr__col {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 9px;
 }
 
 .ftr__col h2 {
   margin: 0 0 4px;
-  font-family: var(--tb-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--tb-text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .ftr__col a {
-  font-size: 12.5px;
-  color: var(--tb-text-dim);
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-sm);
+  transition: color 0.14s ease;
 }
 
 .ftr__col a:hover {
-  color: var(--tb-cyan);
+  color: var(--tb-text);
   text-decoration: none;
 }
 
+/* ---- bottom bar ---- */
 .ftr__bottom {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-block: 14px;
+  gap: 16px;
+  padding-block: 18px;
   border-top: 1px solid var(--tb-border);
-  font-size: 11.5px;
+  color: var(--tb-text-dim);
+  font-size: var(--tb-text-xs);
+}
+
+.ftr__loc {
   color: var(--tb-text-dim);
 }
 
-.ftr__mono {
-  font-family: var(--tb-font-mono);
-  letter-spacing: 0.12em;
-}
-
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .ftr__inner {
     grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-block: 40px 32px;
   }
 }
 
 @media (max-width: 520px) {
+  .ftr {
+    margin-top: 64px;
+  }
+
   .ftr__inner {
     grid-template-columns: 1fr;
+  }
+
+  .ftr__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 </style>

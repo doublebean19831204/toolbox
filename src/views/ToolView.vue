@@ -139,11 +139,10 @@ const favorite = computed(() => (tool.value ? favorites.has(tool.value.id) : fal
 .crumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
-  font-family: var(--tb-font-mono);
-  font-size: 11.5px;
+  margin-bottom: 20px;
+  font-size: var(--tb-text-xs);
   color: var(--tb-text-dim);
 }
 
@@ -152,27 +151,31 @@ const favorite = computed(() => (tool.value ? favorites.has(tool.value.id) : fal
 }
 
 .crumbs a:hover {
-  color: var(--tb-cyan);
+  color: var(--tb-text);
+  text-decoration: none;
+}
+
+.crumbs span {
+  color: var(--tb-text-2);
 }
 
 .head {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding-bottom: 16px;
+  gap: 16px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--tb-border);
 }
 
 .head__icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex: 0 0 auto;
-  border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius);
-  background: var(--tb-surface);
-  color: var(--tb-accent);
+  background: var(--tb-accent-soft);
+  color: var(--tb-accent-strong);
 }
 
 .head__text {
@@ -181,25 +184,25 @@ const favorite = computed(() => (tool.value ? favorites.has(tool.value.id) : fal
 }
 
 .head h1 {
-  margin: 0 0 3px;
-  font-family: var(--tb-font-mono);
-  font-size: 23px;
-  color: var(--tb-text);
+  margin-bottom: 4px;
+  font-size: var(--tb-text-2xl);
+  font-weight: 680;
+  letter-spacing: -0.025em;
 }
 
 .head__en {
-  margin: 0 0 7px;
+  margin-bottom: 10px;
   font-family: var(--tb-font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--tb-text-dim);
 }
 
 .head__desc {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--tb-text-dim);
+  max-width: 60em;
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-base);
 }
 
 .head__fav {
@@ -209,21 +212,30 @@ const favorite = computed(() => (tool.value ? favorites.has(tool.value.id) : fal
   height: 34px;
   border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius);
-  background: var(--tb-bg-alt);
+  background: transparent;
   color: var(--tb-text-dim);
   cursor: pointer;
+  transition:
+    color 0.14s ease,
+    border-color 0.14s ease,
+    background-color 0.14s ease;
 }
 
-.head__fav:hover,
+.head__fav:hover {
+  color: var(--tb-text);
+  border-color: var(--tb-border-strong);
+  background: var(--tb-bg-alt);
+}
+
 .head__fav.is-active {
   color: var(--tb-warn);
-  border-color: var(--tb-warn);
+  border-color: color-mix(in srgb, var(--tb-warn) 45%, transparent);
+  background: var(--tb-warn-soft);
 }
 
 .privacy-slot {
-  margin: 14px 0;
+  margin: 20px 0;
 }
-
 .planned {
   margin: 20px 0;
   padding: 22px;
@@ -242,8 +254,8 @@ const favorite = computed(() => (tool.value ? favorites.has(tool.value.id) : fal
 
 .planned p {
   margin: 0;
-  font-size: 13px;
-  color: var(--tb-text-dim);
+  font-size: var(--tb-text-sm);
+  color: var(--tb-text-2);
 }
 
 .loading {

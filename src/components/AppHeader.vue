@@ -1,23 +1,25 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Menu, X, Star, Clock, Settings, House } from '@lucide/vue'
+import { Menu, X, Settings } from '@lucide/vue'
 import { useSettingsStore } from '@/stores/settings'
-import SearchBox from './SearchBox.vue'
 import ThemeToggle from './ThemeToggle.vue'
+import SearchBox from './SearchBox.vue'
 import type { Locale } from '@/types'
 
 const { t } = useI18n()
+const route = useRoute()
 const settings = useSettingsStore()
 const mobileOpen = ref(false)
 
 const links = computed(() => [
-  { to: `/${settings.locale}/`, label: t('nav.home'), icon: House },
-  { to: `/${settings.locale}/tools/`, label: t('nav.tools'), icon: null },
-  { to: `/${settings.locale}/favorites/`, label: t('nav.favorites'), icon: Star },
-  { to: `/${settings.locale}/recent/`, label: t('nav.recent'), icon: Clock },
+  { to: `/${settings.locale}/tools/`, label: t('nav.tools') },
+  { to: `/${settings.locale}/favorites/`, label: t('nav.favorites') },
+  { to: `/${settings.locale}/recent/`, label: t('nav.recent') },
 ])
+
+const isHome = computed(() => route.name === 'home')
 
 function switchLocale(next: Locale) {
   settings.setLocale(next)
@@ -27,10 +29,21 @@ function switchLocale(next: Locale) {
 <template>
   <header class="hdr">
     <div class="tb-container hdr__inner">
-      <RouterLink :to="`/${settings.locale}/`" class="hdr__brand" @click="mobileOpen = false">
-        <span class="hdr__brand-mark">▚</span>
-        <span class="hdr__brand-name">{{ t('brand.name') }}</span>
-        <span class="hdr__brand-tag">/{{ settings.locale }}</span>
+      <RouterLink
+        :to="`/${settings.locale}/`"
+        class="hdr__brand"
+        :class="{ 'is-current': isHome }"
+        @click="mobileOpen = false"
+      >
+        <span class="hdr__mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+            <rect x="1" y="1" width="8" height="8" rx="2" fill="currentColor" />
+            <rect x="11" y="1" width="8" height="8" rx="2" fill="currentColor" opacity=".38" />
+            <rect x="1" y="11" width="8" height="8" rx="2" fill="currentColor" opacity=".38" />
+            <rect x="11" y="11" width="8" height="8" rx="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="hdr__wordmark">{{ t('brand.name') }}</span>
       </RouterLink>
 
       <nav class="hdr__nav" aria-label="Main">
@@ -41,6 +54,7 @@ function switchLocale(next: Locale) {
 
       <div class="hdr__actions">
         <SearchBox />
+
         <div class="hdr__lang">
           <button
             v-for="code in (['zh', 'en'] as Locale[])"
@@ -48,41 +62,56 @@ function switchLocale(next: Locale) {
             type="button"
             class="hdr__lang-btn"
             :class="{ 'is-active': settings.locale === code }"
+            :aria-pressed="settings.locale === code"
             @click="switchLocale(code)"
           >
-            {{ code.toUpperCase() }}
+            {{ code === 'zh' ? '中' : 'EN' }}
           </button>
         </div>
+
         <ThemeToggle />
-        <RouterLink :to="`/${settings.locale}/settings/`" class="hdr__icon-btn" :aria-label="t('nav.settings')">
-          <Settings :size="15" />
+
+        <RouterLink
+          :to="`/${settings.locale}/settings/`"
+          class="hdr__icon"
+          :aria-label="t('nav.settings')"
+        >
+          <Settings :size="16" />
         </RouterLink>
+
         <button
           type="button"
-          class="hdr__icon-btn hdr__burger"
-          :aria-label="t('nav.tools')"
+          class="hdr__icon hdr__burger"
+          :aria-label="mobileOpen ? t('common.close') : t('nav.tools')"
+          :aria-expanded="mobileOpen"
           @click="mobileOpen = !mobileOpen"
         >
-          <X v-if="mobileOpen" :size="16" />
-          <Menu v-else :size="16" />
+          <X v-if="mobileOpen" :size="17" />
+          <Menu v-else :size="17" />
         </button>
       </div>
     </div>
 
-    <div v-if="mobileOpen" class="hdr__mobile">
-      <RouterLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="hdr__mobile-link"
-        @click="mobileOpen = false"
-      >
-        {{ link.label }}
-      </RouterLink>
-      <RouterLink :to="`/${settings.locale}/settings/`" class="hdr__mobile-link" @click="mobileOpen = false">
-        {{ t('nav.settings') }}
-      </RouterLink>
-    </div>
+    <Transition name="sheet">
+      <div v-if="mobileOpen" class="hdr__sheet">
+        <RouterLink
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          class="hdr__sheet-link"
+          @click="mobileOpen = false"
+        >
+          {{ link.label }}
+        </RouterLink>
+        <RouterLink
+          :to="`/${settings.locale}/settings/`"
+          class="hdr__sheet-link"
+          @click="mobileOpen = false"
+        >
+          {{ t('nav.settings') }}
+        </RouterLink>
+      </div>
+    </Transition>
   </header>
 </template>
 
@@ -91,114 +120,134 @@ function switchLocale(next: Locale) {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--tb-bg) 88%, transparent);
+  /* Frosted layer: the only blur in the UI, so it reads as app chrome. */
+  background: color-mix(in srgb, var(--tb-bg) 82%, transparent);
   border-bottom: 1px solid var(--tb-border);
-  backdrop-filter: blur(10px);
+  backdrop-filter: saturate(180%) blur(20px);
 }
 
 .hdr__inner {
   display: flex;
   align-items: center;
-  gap: 18px;
-  height: 58px;
+  gap: 8px;
+  height: 60px;
 }
 
+/* ---- brand ---- */
 .hdr__brand {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
-  font-family: var(--tb-font-mono);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  align-items: center;
+  gap: 9px;
+  padding-right: 6px;
   color: var(--tb-text);
+  flex: 0 0 auto;
 }
 
 .hdr__brand:hover {
   text-decoration: none;
 }
 
-.hdr__brand-mark {
+.hdr__mark {
+  display: grid;
+  place-items: center;
   color: var(--tb-accent);
 }
 
-.hdr__brand-tag {
-  font-size: 11px;
-  color: var(--tb-text-dim);
-  letter-spacing: 0.08em;
+.hdr__wordmark {
+  font-size: var(--tb-text-base);
+  font-weight: 680;
+  letter-spacing: -0.02em;
 }
 
+/* ---- nav ---- */
 .hdr__nav {
   display: flex;
-  gap: 4px;
-  margin-left: 6px;
+  align-items: center;
+  gap: 2px;
+  margin-left: 18px;
 }
 
 .hdr__link {
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: var(--tb-radius);
-  font-family: var(--tb-font-mono);
-  font-size: 12.5px;
-  color: var(--tb-text-dim);
-  border: 1px solid transparent;
+  font-size: var(--tb-text-sm);
+  font-weight: 500;
+  color: var(--tb-text-2);
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .hdr__link:hover {
   color: var(--tb-text);
-  text-decoration: none;
   background: var(--tb-bg-alt);
+  text-decoration: none;
 }
 
+/* Active = tinted pill, not a bordered box. */
 .hdr__link.router-link-active {
-  color: var(--tb-accent);
-  border-color: rgba(57, 255, 136, 0.35);
-  background: rgba(57, 255, 136, 0.08);
+  color: var(--tb-text);
+  background: var(--tb-accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tb-accent) 26%, transparent);
 }
 
+/* ---- actions ---- */
 .hdr__actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-left: auto;
 }
 
 .hdr__lang {
   display: inline-flex;
-  border: 1px solid var(--tb-border);
+  padding: 2px;
   border-radius: var(--tb-radius);
-  overflow: hidden;
+  border: 1px solid var(--tb-border);
+  background: var(--tb-bg-alt);
 }
 
 .hdr__lang-btn {
   padding: 4px 8px;
   border: 0;
+  border-radius: var(--tb-radius-sm);
   background: transparent;
   color: var(--tb-text-dim);
-  font-family: var(--tb-font-mono);
-  font-size: 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 560;
   cursor: pointer;
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .hdr__lang-btn.is-active {
-  background: rgba(0, 229, 255, 0.14);
-  color: var(--tb-cyan);
+  background: var(--tb-surface-2);
+  color: var(--tb-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-.hdr__icon-btn {
+.hdr__icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 28px;
-  border: 1px solid var(--tb-border);
+  width: 32px;
+  height: 32px;
   border-radius: var(--tb-radius);
-  background: var(--tb-bg-alt);
-  color: var(--tb-text-dim);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tb-text-2);
   cursor: pointer;
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease,
+    border-color 0.14s ease;
 }
 
-.hdr__icon-btn:hover {
+.hdr__icon:hover {
   color: var(--tb-text);
-  border-color: var(--tb-cyan);
+  background: var(--tb-bg-alt);
+  border-color: var(--tb-border);
   text-decoration: none;
 }
 
@@ -206,44 +255,52 @@ function switchLocale(next: Locale) {
   display: none;
 }
 
-.hdr__mobile {
-  display: none;
+/* ---- mobile sheet ---- */
+.hdr__sheet {
+  display: flex;
   flex-direction: column;
-  padding: 8px 20px 14px;
+  padding: 8px 24px 14px;
   border-top: 1px solid var(--tb-border);
-  background: var(--tb-bg-alt);
+  background: var(--tb-surface);
 }
 
-.hdr__mobile-link {
-  padding: 9px 4px;
-  font-family: var(--tb-font-mono);
-  font-size: 13px;
-  color: var(--tb-text-dim);
+.hdr__sheet-link {
+  padding: 11px 2px;
+  font-size: var(--tb-text-base);
+  color: var(--tb-text-2);
   border-bottom: 1px solid var(--tb-border);
 }
 
-.hdr__mobile-link:last-child {
+.hdr__sheet-link:last-child {
   border-bottom: 0;
 }
 
-@media (max-width: 940px) {
+.hdr__sheet-link.router-link-active {
+  color: var(--tb-accent-strong);
+}
+
+.sheet-enter-active,
+.sheet-leave-active {
+  transition: opacity 0.16s ease;
+}
+
+.sheet-enter-from,
+.sheet-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 1000px) {
   .hdr__nav {
     display: none;
   }
 
-  .hdr__burger,
-  .hdr__mobile {
-    display: flex;
-  }
-
-  .hdr__mobile {
-    display: flex;
+  .hdr__burger {
+    display: grid;
   }
 }
 
-@media (max-width: 620px) {
-  .hdr__lang,
-  .hdr__brand-tag {
+@media (max-width: 720px) {
+  .hdr__lang {
     display: none;
   }
 }

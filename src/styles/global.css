@@ -1,20 +1,9 @@
 @import 'tailwindcss';
 @import './tokens.css';
-@import './terminal.css';
 
 @theme {
   --font-sans: var(--tb-font-sans);
   --font-mono: var(--tb-font-mono);
-  --color-tb-bg: #080b10;
-  --color-tb-surface: #111923;
-  --color-tb-border: #24313d;
-  --color-tb-accent: #39ff88;
-  --color-tb-cyan: #00e5ff;
-  --color-tb-violet: #a78bfa;
-  --color-tb-danger: #ff5263;
-  --color-tb-warn: #fbbf24;
-  --color-tb-text: #e6edf3;
-  --color-tb-dim: #8b9aa9;
 }
 
 *,
@@ -25,6 +14,7 @@
 
 html {
   color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
 :root[data-theme='light'] {
@@ -34,17 +24,45 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--tb-bg);
+  background: var(--tb-bg);
   color: var(--tb-text);
   font-family: var(--tb-font-sans);
-  font-size: 15px;
+  font-size: var(--tb-text-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings own the hierarchy: tight tracking, high contrast, real size steps. */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--tb-text);
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--tb-text-3xl);
+}
+h2 {
+  font-size: var(--tb-text-xl);
+}
+h3 {
+  font-size: var(--tb-text-lg);
+}
+
+p {
+  margin: 0;
 }
 
 a {
-  color: var(--tb-cyan);
+  color: var(--tb-accent-strong);
   text-decoration: none;
+  text-underline-offset: 3px;
 }
 
 a:hover {
@@ -55,35 +73,109 @@ code,
 kbd,
 pre {
   font-family: var(--tb-font-mono);
+  font-size: 0.92em;
 }
 
 ::selection {
-  background: rgba(57, 255, 136, 0.25);
+  background: var(--tb-accent-soft);
   color: var(--tb-text);
 }
 
 :focus-visible {
-  outline: 2px solid var(--tb-cyan);
+  outline: 2px solid var(--tb-accent-ring);
   outline-offset: 2px;
+  border-radius: var(--tb-radius-sm);
 }
 
-/* ---------- Layout ---------- */
+/* Scrollbars match the surfaces instead of OS chrome. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tb-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--tb-border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--tb-text-dim);
+  background-clip: content-box;
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
 .tb-container {
   width: 100%;
   max-width: var(--tb-maxw);
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 24px;
 }
 
 .tb-page {
-  padding-block: 24px 56px;
+  padding-block: 40px 88px;
 }
 
-/* ---------- Panels ---------- */
+/* Section rhythm — one place controls vertical flow. */
+.tb-section {
+  margin-top: 56px;
+}
+
+.tb-section:first-child {
+  margin-top: 0;
+}
+
+.tb-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.tb-section-head h2 {
+  font-size: var(--tb-text-lg);
+  letter-spacing: -0.01em;
+}
+
+.tb-section-head a {
+  font-size: var(--tb-text-sm);
+  color: var(--tb-text-2);
+}
+
+.tb-section-head a:hover {
+  color: var(--tb-accent-strong);
+}
+
+/* Eyebrow label above a heading. */
+.tb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--tb-text-xs);
+  font-weight: 560;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tb-text-dim);
+}
+
+/* ============================================================
+   Surfaces — three real elevation steps
+   ============================================================ */
 .tb-panel {
   background: var(--tb-surface);
   border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius-lg);
+  box-shadow: var(--tb-shadow);
+  overflow: hidden;
 }
 
 .tb-panel-header {
@@ -91,62 +183,87 @@ pre {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 12px 16px;
+  background: var(--tb-surface-2);
   border-bottom: 1px solid var(--tb-border);
-  font-family: var(--tb-font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: var(--tb-text-xs);
+  font-weight: 560;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--tb-text-dim);
 }
 
 .tb-panel-body {
-  padding: 14px;
+  padding: 16px;
 }
 
-/* ---------- Buttons ---------- */
+.tb-card {
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-lg);
+  box-shadow: var(--tb-shadow);
+}
+
+/* ============================================================
+   Buttons — clear primary > secondary > ghost hierarchy
+   ============================================================ */
 .tb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   padding: 8px 14px;
   border-radius: var(--tb-radius);
   border: 1px solid var(--tb-border-strong);
-  background: var(--tb-bg-alt);
+  background: var(--tb-surface-2);
   color: var(--tb-text);
-  font-family: var(--tb-font-mono);
-  font-size: 13px;
+  font-family: inherit;
+  font-size: var(--tb-text-sm);
+  font-weight: 520;
+  line-height: 1.2;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    box-shadow 0.14s ease;
 }
 
 .tb-btn:hover:not(:disabled) {
-  border-color: var(--tb-cyan);
-  color: var(--tb-cyan);
+  background: var(--tb-bg-alt);
+  border-color: var(--tb-text-dim);
+  text-decoration: none;
 }
 
 .tb-btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
 }
 
+/* Primary: the only filled button on a page. */
 .tb-btn--primary {
   background: var(--tb-accent);
-  border-color: var(--tb-accent);
+  border-color: transparent;
   color: var(--tb-accent-ink);
-  font-weight: 600;
-  box-shadow: var(--tb-glow-accent);
+  font-weight: 580;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
 }
 
 .tb-btn--primary:hover:not(:disabled) {
   background: var(--tb-accent-strong);
-  border-color: var(--tb-accent-strong);
+  border-color: transparent;
   color: var(--tb-accent-ink);
 }
 
 .tb-btn--danger {
+  border-color: var(--tb-danger);
+  background: transparent;
+  color: var(--tb-danger);
+}
+
+.tb-btn--danger:hover:not(:disabled) {
+  background: var(--tb-danger-soft);
   border-color: var(--tb-danger);
   color: var(--tb-danger);
 }
@@ -154,21 +271,24 @@ pre {
 .tb-btn--ghost {
   background: transparent;
   border-color: transparent;
-  color: var(--tb-text-dim);
+  color: var(--tb-text-2);
 }
 
 .tb-btn--ghost:hover:not(:disabled) {
-  color: var(--tb-text);
   background: var(--tb-bg-alt);
   border-color: var(--tb-border);
+  color: var(--tb-text);
 }
 
 .tb-btn--sm {
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: var(--tb-text-xs);
+  border-radius: var(--tb-radius-sm);
 }
 
-/* ---------- Form controls ---------- */
+/* ============================================================
+   Form controls
+   ============================================================ */
 .tb-input,
 .tb-textarea,
 .tb-select {
@@ -178,51 +298,63 @@ pre {
   border-radius: var(--tb-radius);
   color: var(--tb-text);
   font-family: var(--tb-font-mono);
-  font-size: 13px;
-  padding: 9px 11px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-size: var(--tb-text-sm);
+  padding: 9px 12px;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .tb-textarea {
   resize: vertical;
-  min-height: 160px;
-  line-height: 1.55;
+  min-height: 168px;
+  line-height: 1.6;
   tab-size: 2;
+}
+
+.tb-input:hover,
+.tb-textarea:hover,
+.tb-select:hover {
+  border-color: var(--tb-border-strong);
 }
 
 .tb-input:focus,
 .tb-textarea:focus,
 .tb-select:focus {
   outline: none;
-  border-color: var(--tb-cyan);
-  box-shadow: var(--tb-glow-cyan);
+  background: var(--tb-bg-alt);
+  border-color: var(--tb-accent);
+  box-shadow: 0 0 0 3px var(--tb-accent-soft);
 }
 
 .tb-input::placeholder,
 .tb-textarea::placeholder {
   color: var(--tb-text-dim);
-  opacity: 0.7;
 }
 
 .tb-label {
   display: block;
-  font-family: var(--tb-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  font-size: var(--tb-text-xs);
+  font-weight: 560;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--tb-text-dim);
-  margin-bottom: 6px;
 }
 
 .tb-checkbox {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-family: var(--tb-font-mono);
-  font-size: 12.5px;
-  color: var(--tb-text);
+  gap: 8px;
+  font-size: var(--tb-text-sm);
+  color: var(--tb-text-2);
   cursor: pointer;
   user-select: none;
+}
+
+.tb-checkbox:hover {
+  color: var(--tb-text);
 }
 
 .tb-checkbox input {
@@ -232,28 +364,31 @@ pre {
   cursor: pointer;
 }
 
-/* ---------- Status ---------- */
+/* ============================================================
+   Status + tags
+   ============================================================ */
 .tb-error {
   display: flex;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 9px;
+  padding: 11px 13px;
   border-radius: var(--tb-radius);
-  border: 1px solid rgba(255, 82, 99, 0.5);
-  background: rgba(255, 82, 99, 0.08);
+  border: 1px solid color-mix(in srgb, var(--tb-danger) 34%, transparent);
+  background: var(--tb-danger-soft);
   color: var(--tb-danger);
   font-family: var(--tb-font-mono);
-  font-size: 12.5px;
+  font-size: var(--tb-text-xs);
+  line-height: 1.55;
   word-break: break-word;
   white-space: pre-wrap;
 }
 
 .tb-ok {
-  color: var(--tb-accent);
+  color: var(--tb-success);
 }
 
 .tb-hint {
   color: var(--tb-text-dim);
-  font-size: 12.5px;
+  font-size: var(--tb-text-xs);
 }
 
 .tb-tag {
@@ -264,73 +399,86 @@ pre {
   border-radius: 999px;
   border: 1px solid var(--tb-border);
   background: var(--tb-bg-alt);
-  font-family: var(--tb-font-mono);
   font-size: 11px;
-  color: var(--tb-text-dim);
-  letter-spacing: 0.04em;
+  font-weight: 520;
+  color: var(--tb-text-2);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.tb-tag--accent {
-  border-color: rgba(57, 255, 136, 0.4);
-  color: var(--tb-accent);
-}
-
+.tb-tag--accent,
 .tb-tag--violet {
-  border-color: rgba(167, 139, 250, 0.45);
-  color: var(--tb-violet);
+  border-color: color-mix(in srgb, var(--tb-accent) 40%, transparent);
+  background: var(--tb-accent-soft);
+  color: var(--tb-accent-strong);
 }
 
 .tb-tag--warn {
-  border-color: rgba(251, 191, 36, 0.45);
+  border-color: color-mix(in srgb, var(--tb-warn) 40%, transparent);
+  background: var(--tb-warn-soft);
   color: var(--tb-warn);
 }
 
-/* ---------- Prose ---------- */
+/* ============================================================
+   Prose (legal pages, about)
+   ============================================================ */
 .tb-prose h2 {
-  margin: 28px 0 10px;
-  font-size: 18px;
-  font-family: var(--tb-font-mono);
-  color: var(--tb-text);
+  margin: 40px 0 12px;
+  font-size: var(--tb-text-lg);
 }
 
 .tb-prose h3 {
-  margin: 20px 0 8px;
-  font-size: 15px;
-  color: var(--tb-text);
+  margin: 24px 0 8px;
+  font-size: var(--tb-text-base);
 }
 
 .tb-prose p,
 .tb-prose li {
-  color: var(--tb-text-dim);
-  font-size: 14px;
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-base);
+  line-height: 1.75;
+}
+
+.tb-prose p {
+  margin: 12px 0;
 }
 
 .tb-prose ul,
 .tb-prose ol {
-  padding-left: 20px;
-  margin: 8px 0;
+  margin: 12px 0;
+  padding-left: 22px;
 }
 
 .tb-prose li {
-  margin: 4px 0;
+  margin: 6px 0;
 }
 
 .tb-prose code {
-  background: var(--tb-input);
+  padding: 1px 6px;
   border: 1px solid var(--tb-border);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 12.5px;
-  color: var(--tb-cyan);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-input);
+  color: var(--tb-accent-strong);
+  font-size: 0.9em;
 }
 
 .tb-prose pre {
-  background: var(--tb-input);
+  padding: 14px 16px;
   border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius);
-  padding: 12px;
+  background: var(--tb-input);
   overflow: auto;
-  font-size: 12.5px;
+  font-size: var(--tb-text-xs);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   Decoration hooks. Kept as no-ops so layouts that reference them stay
+   valid, but they no longer paint grid/scanline noise over the UI.
+   ============================================================ */
+.tb-grid-bg,
+.tb-scanlines {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

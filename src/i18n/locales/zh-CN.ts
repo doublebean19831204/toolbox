@@ -1,5 +1,5 @@
 export default {
-  brand: { name: 'ToolBox', tagline: 'TOOLS WITHOUT LIMITS.' },
+  brand: { name: 'ToolBox', tagline: '本地运行 · 无需注册' },
   nav: {
     home: '首页',
     tools: '全部工具',
@@ -48,8 +48,8 @@ export default {
     needsNetwork: '需要网络',
   },
   home: {
-    heroTitle: '赛博终端式在线工具集',
-    heroSubtitle: '60 款工具，全部在你的浏览器中运行。无需注册，无需上传。',
+    heroTitle: '60 款工具，打开即用',
+        heroSubtitle: 'JSON、编码、图片、PDF、加密与换算，全部在你的浏览器里完成。无需注册，数据不上传。',
     cta: '浏览全部工具',
     stats: '当前状态',
     categories: '按分类浏览',

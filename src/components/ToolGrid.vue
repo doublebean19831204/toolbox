@@ -14,7 +14,10 @@ defineProps<{ tools: ToolDefinition[] }>()
 <style scoped>
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* Cards keep their own height; without this a taller neighbour stretches
+     the shorter one and its footer text drifts out of alignment. */
+  align-items: start;
   gap: 14px;
 }
 

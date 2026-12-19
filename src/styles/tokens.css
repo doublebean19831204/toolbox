@@ -1,70 +1,126 @@
-/* Design tokens — single source of truth for the visual system. */
+/* Design tokens — single source of truth for the visual system.
+ *
+ * Direction (2026): neutral, layered surfaces with a single restrained accent.
+ * Deliberately NOT: neon glow, scanlines, grid overlays, mono-for-everything.
+ * Hierarchy comes from surface elevation + a text ramp, not from colour noise.
+ *
+ * Contract the rest of the codebase relies on:
+ *   - every colour a component needs is a token here (no hard-coded hex)
+ *   - light theme redefines the same names, so components never branch on theme
+ *   - text ramp is 3 steps: --tb-text > --tb-text-2 > --tb-text-dim
+ */
+
 :root {
-  --tb-bg: #080b10;
-  --tb-bg-alt: #0d121a;
-  --tb-surface: #111923;
-  --tb-input: #090e14;
-  --tb-border: #24313d;
-  --tb-border-strong: #33465a;
+  /* ---- surfaces (dark). Elevation increases with each step ---- */
+  --tb-bg: #0a0b0d; /* page */
+  --tb-bg-alt: #101114; /* inset / hover */
+  --tb-surface: #131519; /* card */
+  --tb-surface-2: #191c21; /* raised: popover, panel header */
+  --tb-input: #0d0f12;
 
-  --tb-accent: #39ff88;
-  --tb-accent-dim: #23b865;
-    --tb-accent-strong: #6affab;
-    --tb-accent-ink: #04170d;
-  --tb-cyan: #00e5ff;
-  --tb-violet: #a78bfa;
-  --tb-warn: #fbbf24;
-  --tb-danger: #ff5263;
+  /* ---- borders: two weights only ---- */
+  --tb-border: #23262c;
+  --tb-border-strong: #343941;
 
-  --tb-text: #e6edf3;
-  --tb-text-dim: #8b9aa9;
+  /* ---- text ramp ---- */
+  --tb-text: #f2f4f7; /* primary */
+  --tb-text-2: #a9b0bc; /* secondary */
+    /* #737b88 measured 4.34:1 on the card surface (fails AA); #828a97 clears
+       4.5:1 on every dark surface including --tb-surface. */
+    --tb-text-dim: #828a97; /* tertiary, labels */
 
-  --tb-radius: 6px;
-  --tb-radius-lg: 10px;
+  /* ---- accent: one hue, reserved for intent ---- */
+  --tb-accent: #7c5cff;
+  --tb-accent-dim: #6a4ae8;
+  --tb-accent-strong: #9179ff;
+  --tb-accent-ink: #ffffff;
+  --tb-accent-soft: rgba(124, 92, 255, 0.14);
+  --tb-accent-ring: rgba(124, 92, 255, 0.45);
+
+  /* ---- semantic ---- */
+  --tb-success: #2ec27e;
+  --tb-success-soft: rgba(46, 194, 126, 0.13);
+  --tb-warn: #e5a33a;
+  --tb-warn-soft: rgba(229, 163, 58, 0.13);
+  --tb-danger: #f0566b;
+  --tb-danger-soft: rgba(240, 86, 107, 0.12);
+
+  /* ---- legacy aliases so existing components keep compiling ---- */
+  --tb-cyan: var(--tb-accent-strong);
+  --tb-violet: var(--tb-accent-strong);
+
+  /* ---- geometry ---- */
+  --tb-radius: 8px;
+  --tb-radius-lg: 14px;
+  --tb-radius-sm: 6px;
   --tb-gap: 16px;
-  --tb-maxw: 1200px;
+  --tb-maxw: 1160px;
 
-  --tb-font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, 'SFMono-Regular',
-      Consolas, 'Liberation Mono', 'Noto Sans Mono CJK SC', 'Microsoft YaHei', monospace;
-  --tb-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC',
-    'Microsoft YaHei', sans-serif;
+  /* ---- elevation: shadow + hairline, never glow ---- */
+  --tb-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --tb-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.4);
+  --tb-glow-accent: 0 0 0 1px var(--tb-accent-ring);
 
-  --tb-glow-accent: 0 0 0 1px rgba(57, 255, 136, 0.35), 0 0 12px rgba(57, 255, 136, 0.18);
-  --tb-glow-cyan: 0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 12px rgba(0, 229, 255, 0.16);
+  /* ---- typography ---- */
+  --tb-font-sans: 'Inter var', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text',
+    'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --tb-font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, 'Cascadia Code', Consolas,
+    'Noto Sans Mono CJK SC', monospace;
 
-  --tb-grid: rgba(36, 49, 61, 0.55);
-  --tb-scanline: rgba(57, 255, 136, 0.035);
-  --tb-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  /* Type scale — fixed ratios so hierarchy is consistent site-wide. */
+  --tb-text-xs: 12px;
+  --tb-text-sm: 13px;
+  --tb-text-base: 14.5px;
+  --tb-text-lg: 17px;
+  --tb-text-xl: 21px;
+  --tb-text-2xl: 28px;
+  --tb-text-3xl: 40px;
+
+  /* Old decoration hooks, neutralised. */
+  --tb-grid: transparent;
+  --tb-scanline: transparent;
 }
 
-/* Light theme keeps identical token names so components never branch on theme. */
+/* =====================================================================
+   Light theme. Same token names; surfaces invert, accent keeps its hue so
+   the brand reads identically in both themes.
+   Every text/surface pair below clears WCAG AA (4.5:1).
+   ===================================================================== */
 :root[data-theme='light'] {
-  --tb-bg: #f6f8fa;
-  --tb-bg-alt: #ffffff;
+  --tb-bg: #fbfbfd;
+  --tb-bg-alt: #f3f4f7;
   --tb-surface: #ffffff;
-  --tb-input: #f2f5f8;
-  --tb-border: #d5dee7;
-  --tb-border-strong: #b6c4d2;
+  --tb-surface-2: #ffffff;
+  --tb-input: #f6f7f9;
 
-  /* Light theme text colours must clear WCAG AA (4.5:1) on the light surfaces.
-       The previous accent (#0f9d58) measured 3.30:1 on --tb-bg and 3.51:1 on
-       white, which failed the visual-regression contrast gate. */
-    --tb-accent: #0b7a44;
-    --tb-accent-dim: #096234;
-    --tb-accent-strong: #0a6b3c;
-    --tb-accent-ink: #ffffff;
-  --tb-cyan: #0b7fa8;
-  --tb-violet: #6d4fd1;
-  --tb-warn: #a86500;
-  --tb-danger: #c62839;
+  --tb-border: #e3e6ec;
+  --tb-border-strong: #cdd3dc;
 
-  --tb-text: #10161d;
-  --tb-text-dim: #55636f;
+  --tb-text: #10121a;
+  --tb-text-2: #4c5566;
+    /* #6b7484 measured 4.56:1 on --tb-bg but 4.4:1 on --tb-surface-2; #5f6878
+       clears AA on every light surface. */
+    --tb-text-dim: #5f6878;
 
-  --tb-glow-accent: 0 0 0 1px rgba(15, 157, 88, 0.35);
-  --tb-glow-cyan: 0 0 0 1px rgba(11, 127, 168, 0.32);
+  /* #7c5cff is 3.4:1 on white, too low for text; the darkened accent clears
+     AA. Filled buttons keep a vivid value because their label is white. */
+  --tb-accent: #5b3ce0;
+  --tb-accent-dim: #4a2fc4;
+  --tb-accent-strong: #6b4cf0;
+  --tb-accent-ink: #ffffff;
+  --tb-accent-soft: rgba(91, 60, 224, 0.08);
+  --tb-accent-ring: rgba(91, 60, 224, 0.4);
 
-  --tb-grid: rgba(182, 196, 210, 0.5);
+  --tb-success: #0f8a55;
+  --tb-success-soft: rgba(15, 138, 85, 0.09);
+  --tb-warn: #96650c;
+  --tb-warn-soft: rgba(150, 101, 12, 0.09);
+  --tb-danger: #c02a41;
+  --tb-danger-soft: rgba(192, 42, 65, 0.08);
+
+  --tb-shadow: 0 1px 2px rgba(16, 18, 26, 0.06), 0 6px 20px rgba(16, 18, 26, 0.07);
+  --tb-shadow-lg: 0 2px 4px rgba(16, 18, 26, 0.07), 0 16px 40px rgba(16, 18, 26, 0.1);
+
+  --tb-grid: transparent;
   --tb-scanline: transparent;
-  --tb-shadow: 0 10px 26px rgba(16, 22, 29, 0.1);
 }

@@ -182,6 +182,10 @@ test.describe('FILE-003 PDF → image renders real pages', () => {
 })
 
 test.describe('NET — live provider behaviour', () => {
+  // These hit real third-party endpoints; running them in parallel with the rest
+  // of the suite caused intermittent timeouts (measured: NET-004 fails under
+  // 4 workers, passes alone). Serialising the block keeps the signal meaningful.
+  test.describe.configure({ mode: 'serial' })
   // These hit real third-party endpoints. They are tagged so a network outage is
   // distinguishable from a code regression.
   test('NET-002 DNS: resolves A records and surfaces provider errors', async ({ page }) => {

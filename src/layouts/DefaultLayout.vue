@@ -9,9 +9,6 @@ const { localePath } = useLocale()
 
 <template>
   <div class="shell">
-    <div class="tb-grid-bg" aria-hidden="true" />
-    <div class="tb-scanlines" aria-hidden="true" />
-
     <a class="skip" :href="localePath('')">Skip to content</a>
     <AppHeader />
 
@@ -38,16 +35,17 @@ const { localePath } = useLocale()
   position: absolute;
   left: -9999px;
   top: 0;
-  padding: 8px 14px;
+  padding: 9px 16px;
+  border-radius: 0 0 var(--tb-radius) 0;
   background: var(--tb-accent);
-  color: #05130a;
-  font-family: var(--tb-font-mono);
-  font-size: 12px;
+  color: var(--tb-accent-ink);
+  font-size: var(--tb-text-sm);
+  font-weight: 560;
   z-index: 100;
 }
 
 .skip:focus {
-  left: 8px;
-  top: 8px;
+  left: 0;
+  top: 0;
 }
 </style>

@@ -42,11 +42,12 @@ useSeoHead({
     </nav>
 
     <header class="head">
-      <div class="head__code">{{ category.code }}</div>
+      <p class="head__label">
+        <span class="head__code">{{ category.code }}</span>
+        <span>{{ t('category.toolsCount', { count: items.length }) }}</span>
+      </p>
       <h1>{{ category.name[locale] }}</h1>
-      <p class="head__en">{{ category.name[locale === 'zh' ? 'en' : 'zh'] }}</p>
       <p class="head__desc">{{ category.description[locale] }}</p>
-      <p class="head__count">{{ t('category.toolsCount', { count: items.length }) }}</p>
     </header>
 
     <ToolGrid :tools="items" />
@@ -90,46 +91,39 @@ useSeoHead({
 }
 
 .head {
-  margin-bottom: 22px;
-  padding-bottom: 18px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--tb-border);
+}
+
+.head__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: var(--tb-text-xs);
+  color: var(--tb-text-dim);
 }
 
 .head__code {
   font-family: var(--tb-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--tb-accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--tb-accent-strong);
 }
 
 .head h1 {
-  margin: 6px 0 2px;
-  font-family: var(--tb-font-mono);
-  font-size: 26px;
-  color: var(--tb-text);
-}
-
-.head__en {
-  margin: 0 0 10px;
-  font-family: var(--tb-font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--tb-text-dim);
-  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-size: var(--tb-text-2xl);
+  font-weight: 680;
+  letter-spacing: -0.025em;
 }
 
 .head__desc {
-  max-width: 640px;
-  margin: 0 0 8px;
-  font-size: 13.5px;
-  color: var(--tb-text-dim);
-}
-
-.head__count {
-  margin: 0;
-  font-family: var(--tb-font-mono);
-  font-size: 11.5px;
-  color: var(--tb-cyan);
+  max-width: 60em;
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-base);
 }
 
 .related {

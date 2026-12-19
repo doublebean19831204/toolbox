@@ -2,13 +2,12 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ArrowRight, Sparkles, ShieldCheck, Zap } from '@lucide/vue'
+import { ArrowRight, ShieldCheck, Zap, Boxes } from '@lucide/vue'
 import { availableTools, categories, countByStatus, tools } from '@/data/tools'
 import { useLocale } from '@/composables/useLocale'
 import { useSeoHead } from '@/composables/useSeoHead'
 import { useRecentStore } from '@/stores/recent'
 import ToolGrid from '@/components/ToolGrid.vue'
-import ToolIcon from '@/components/ToolIcon.vue'
 
 const { t } = useI18n()
 const { locale, localePath } = useLocale()
@@ -29,9 +28,15 @@ const recentTools = computed(() =>
     .slice(0, 4),
 )
 
+const categoryCounts = computed(() =>
+  categories.map((category) => ({
+    ...category,
+    count: tools.filter((tool) => tool.category === category.id).length,
+  })),
+)
+
 useSeoHead({
-  title:
-    locale.value === 'zh' ? 'ToolBox — 赛博终端式在线工具集' : 'ToolBox — Cyberpunk online tools',
+  title: locale.value === 'zh' ? 'ToolBox — 本地运行的在线工具集' : 'ToolBox — Tools that run in your browser',
   description:
     locale.value === 'zh'
       ? '60 款本地运行的在线工具：JSON 格式化、Base64、图片压缩、PDF 处理与加密计算，无需注册，数据不上传。'
@@ -43,11 +48,9 @@ useSeoHead({
 
 <template>
   <div class="tb-container tb-page">
+    <!-- Hero: one focal point, oversized headline, single primary CTA. -->
     <section class="hero">
-      <p class="hero__eyebrow">
-        <Sparkles :size="13" />
-        {{ t('brand.tagline') }}
-      </p>
+      <p class="tb-eyebrow">{{ t('brand.tagline') }}</p>
       <h1 class="hero__title">{{ t('home.heroTitle') }}</h1>
       <p class="hero__sub">{{ t('home.heroSubtitle') }}</p>
 
@@ -56,25 +59,37 @@ useSeoHead({
           {{ t('home.cta') }}
           <ArrowRight :size="15" />
         </RouterLink>
-        <div class="hero__stats">
-          <span><strong>{{ counts.available }}</strong> {{ locale === 'zh' ? '已上线' : 'available' }}</span>
-                  <span><strong>{{ counts.planned }}</strong> {{ locale === 'zh' ? '规划中' : 'planned' }}</span>
-        </div>
+
+        <dl class="hero__stats">
+          <div>
+            <dt>{{ locale === 'zh' ? '已上线' : 'Available' }}</dt>
+            <dd>{{ counts.available }}</dd>
+          </div>
+          <div>
+            <dt>{{ locale === 'zh' ? '分类' : 'Categories' }}</dt>
+            <dd>{{ categories.length }}</dd>
+          </div>
+          <div>
+            <dt>{{ locale === 'zh' ? '规划中' : 'Planned' }}</dt>
+            <dd>{{ counts.planned }}</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
+    <!-- Value props: quieter than the hero, separated by hairlines. -->
     <section class="pillars">
       <article class="pillar">
-        <ShieldCheck :size="17" />
+        <span class="pillar__icon"><ShieldCheck :size="16" /></span>
         <div>
-          <h2>{{ t('home.privacyTitle') }}</h2>
+          <h3>{{ t('home.privacyTitle') }}</h3>
           <p>{{ t('home.privacyBody') }}</p>
         </div>
       </article>
       <article class="pillar">
-        <Zap :size="17" />
+        <span class="pillar__icon"><Zap :size="16" /></span>
         <div>
-          <h2>{{ locale === 'zh' ? '按需加载' : 'Loaded on demand' }}</h2>
+          <h3>{{ locale === 'zh' ? '按需加载' : 'Loaded on demand' }}</h3>
           <p>
             {{
               locale === 'zh'
@@ -86,52 +101,56 @@ useSeoHead({
       </article>
     </section>
 
-    <section v-if="recentTools.length" class="block">
-      <header class="block__head">
+    <section v-if="recentTools.length" class="tb-section">
+      <header class="tb-section-head">
         <h2>{{ t('home.recent') }}</h2>
-        <RouterLink :to="localePath('recent')" class="block__more">{{ t('nav.recent') }} →</RouterLink>
+        <RouterLink :to="localePath('recent')">{{ t('nav.recent') }} →</RouterLink>
       </header>
       <ToolGrid :tools="recentTools" />
     </section>
 
-    <section class="block">
-      <header class="block__head">
+    <!-- Categories as a dense index, not cards competing with tool cards. -->
+    <section class="tb-section">
+      <header class="tb-section-head">
         <h2>{{ t('home.categories') }}</h2>
+        <RouterLink :to="localePath('tools')">{{ t('nav.tools') }} →</RouterLink>
       </header>
       <div class="cats">
         <RouterLink
-          v-for="category in categories"
+          v-for="category in categoryCounts"
           :key="category.id"
           :to="localePath(`tools/${category.id}`)"
           class="cat"
         >
           <span class="cat__code">{{ category.code }}</span>
           <span class="cat__name">{{ category.name[locale] }}</span>
-          <span class="cat__count">
-            {{ tools.filter((tool) => tool.category === category.id).length }}
-          </span>
+          <span class="cat__count">{{ category.count }}</span>
         </RouterLink>
       </div>
     </section>
 
-    <section class="block">
-      <header class="block__head">
+    <section class="tb-section">
+      <header class="tb-section-head">
         <h2>{{ t('home.popular') }}</h2>
-        <RouterLink :to="localePath('tools')" class="block__more">{{ t('nav.tools') }} →</RouterLink>
+        <RouterLink :to="localePath('tools')">{{ t('nav.tools') }} →</RouterLink>
       </header>
       <ToolGrid :tools="featured" />
     </section>
 
-    <section class="block">
-      <header class="block__head">
-        <h2>{{ t('nav.tools') }}</h2>
+    <!-- Full index: plain two-column list, no card inflation. -->
+    <section class="tb-section">
+      <header class="tb-section-head">
+        <h2>
+          <Boxes :size="16" class="inline-icon" />
+          {{ locale === 'zh' ? '全部工具' : 'All tools' }}
+        </h2>
+        <span class="index-count">{{ availableTools.length }}</span>
       </header>
       <ul class="index">
         <li v-for="tool in availableTools" :key="tool.id">
           <RouterLink :to="localePath(`tools/${tool.slug}`)">
-            <ToolIcon :name="tool.icon" :size="14" />
-            <span>{{ tool.name[locale] }}</span>
-            <em>{{ tool.name[locale === 'zh' ? 'en' : 'zh'] }}</em>
+            <span class="index__name">{{ tool.name[locale] }}</span>
+            <span class="index__alt">{{ tool.name[locale === 'zh' ? 'en' : 'zh'] }}</span>
           </RouterLink>
         </li>
       </ul>
@@ -140,122 +159,118 @@ useSeoHead({
 </template>
 
 <style scoped>
+/* ============ Hero ============ */
 .hero {
-  padding: 26px 0 34px;
+  padding-block: 56px 48px;
   border-bottom: 1px solid var(--tb-border);
 }
 
-.hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 12px;
-  font-family: var(--tb-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--tb-accent);
-}
-
 .hero__title {
-  margin: 0 0 12px;
-  font-family: var(--tb-font-mono);
-  font-size: clamp(26px, 4.2vw, 40px);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  color: var(--tb-text);
+  max-width: 18em;
+  margin: 14px 0 14px;
+  /* The single largest type on the site — this is the hierarchy anchor. */
+  font-size: clamp(32px, 5vw, var(--tb-text-3xl));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
 .hero__sub {
-  max-width: 640px;
-  margin: 0 0 22px;
-  font-size: 14.5px;
-  color: var(--tb-text-dim);
+  max-width: 46em;
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-lg);
+  line-height: 1.55;
 }
 
 .hero__actions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 32px;
+  margin-top: 32px;
   flex-wrap: wrap;
 }
 
 .hero__cta {
-  padding: 10px 18px;
-  font-size: 13px;
+  padding: 11px 20px;
+  font-size: var(--tb-text-base);
 }
 
 .hero__stats {
   display: flex;
-  gap: 18px;
-  font-family: var(--tb-font-mono);
-  font-size: 12px;
+  gap: 28px;
+  margin: 0;
+}
+
+.hero__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+}
+
+.hero__stats dt {
+  font-size: var(--tb-text-xs);
   color: var(--tb-text-dim);
 }
 
-.hero__stats strong {
-  color: var(--tb-cyan);
-  font-size: 15px;
+.hero__stats dd {
+  margin: 0;
+  color: var(--tb-text);
+  font-size: var(--tb-text-xl);
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
+/* ============ Pillars ============ */
 .pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
-  padding: 22px 0;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px;
+  margin-top: 1px;
+  background: var(--tb-border);
+  border-bottom: 1px solid var(--tb-border);
 }
 
 .pillar {
   display: flex;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--tb-border);
-  border-radius: var(--tb-radius-lg);
-  background: var(--tb-surface);
-  color: var(--tb-accent);
+  gap: 14px;
+  padding: 24px 24px 24px 0;
+  background: var(--tb-bg);
 }
 
-.pillar h2 {
-  margin: 0 0 4px;
-  font-size: 13.5px;
-  color: var(--tb-text);
+.pillar:last-child {
+  padding-right: 0;
+}
+
+.pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: var(--tb-radius);
+  background: var(--tb-accent-soft);
+  color: var(--tb-accent-strong);
+}
+
+.pillar h3 {
+  margin-bottom: 5px;
+  font-size: var(--tb-text-base);
+  font-weight: 600;
 }
 
 .pillar p {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--tb-text-dim);
+  max-width: 40em;
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-sm);
+  line-height: 1.6;
 }
 
-.block {
-  margin-top: 34px;
-}
-
-.block__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.block__head h2 {
-  margin: 0;
-  font-family: var(--tb-font-mono);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--tb-text);
-}
-
-.block__more {
-  font-family: var(--tb-font-mono);
-  font-size: 12px;
-  color: var(--tb-cyan);
-}
-
+/* ============ Categories ============ */
 .cats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 8px;
 }
 
 .cat {
@@ -267,59 +282,122 @@ useSeoHead({
   border-radius: var(--tb-radius);
   background: var(--tb-surface);
   color: var(--tb-text);
+  font-size: var(--tb-text-sm);
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .cat:hover {
-  border-color: var(--tb-cyan);
+  border-color: var(--tb-border-strong);
+  background: var(--tb-surface-2);
   text-decoration: none;
 }
 
 .cat__code {
   font-family: var(--tb-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  color: var(--tb-cyan);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tb-accent-strong);
 }
 
 .cat__name {
-  font-size: 13px;
+  font-weight: 500;
 }
 
 .cat__count {
   margin-left: auto;
-  font-family: var(--tb-font-mono);
-  font-size: 11px;
   color: var(--tb-text-dim);
+  font-size: var(--tb-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ Full index ============ */
+.inline-icon {
+  display: inline-block;
+  margin-right: 7px;
+  vertical-align: -2px;
+  color: var(--tb-text-dim);
+}
+
+.index-count {
+  color: var(--tb-text-dim);
+  font-size: var(--tb-text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .index {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 2px 16px;
+  columns: 2;
+  column-gap: 40px;
+}
+
+.index li {
+  break-inside: avoid;
 }
 
 .index a {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
-  font-size: 12.5px;
-  color: var(--tb-text-dim);
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--tb-border);
+  color: var(--tb-text-2);
+  font-size: var(--tb-text-sm);
 }
 
 .index a:hover {
-  color: var(--tb-cyan);
+  color: var(--tb-text);
   text-decoration: none;
 }
 
-.index em {
+.index a:hover .index__name {
+  color: var(--tb-accent-strong);
+}
+
+.index__name {
+  transition: color 0.14s ease;
+}
+
+.index__alt {
   margin-left: auto;
-  font-style: normal;
-  font-family: var(--tb-font-mono);
-  font-size: 10.5px;
-  opacity: 0.6;
+  color: var(--tb-text-dim);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-block: 40px 36px;
+  }
+
+  .hero__actions {
+    gap: 24px;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar {
+    padding: 20px 0;
+  }
+
+  .index {
+    columns: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__stats {
+    gap: 20px;
+  }
+
+  .index__alt {
+    display: none;
+  }
 }
 </style>

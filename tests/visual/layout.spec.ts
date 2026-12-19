@@ -316,7 +316,7 @@ test.describe('mobile', () => {
   test('navigation menu', async ({ page }, testInfo) => {
     await prepare(page, '/zh/')
     await page.locator('.hdr__burger').click()
-    await expect(page.locator('.hdr__mobile')).toBeVisible()
+    await expect(page.locator('.hdr__sheet')).toBeVisible()
     await compareScreenshot(page, 'nav-menu', testInfo)
   })
 })

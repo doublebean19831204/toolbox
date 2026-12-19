@@ -135,20 +135,23 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKey))
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 260px;
-  padding: 7px 10px;
+  width: 232px;
+  padding: 6px 10px;
   border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius);
-  background: var(--tb-input);
+  background: var(--tb-bg-alt);
   color: var(--tb-text-dim);
-  font-family: var(--tb-font-mono);
-  font-size: 12.5px;
+  font-family: inherit;
+  font-size: var(--tb-text-sm);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease;
 }
 
 .search__trigger:hover {
-  border-color: var(--tb-cyan);
+  border-color: var(--tb-border-strong);
+  color: var(--tb-text-2);
 }
 
 .search__trigger-text {
@@ -163,31 +166,34 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKey))
   padding: 0 5px;
   border: 1px solid var(--tb-border-strong);
   border-radius: 4px;
-  font-size: 11px;
+  font-family: var(--tb-font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
   color: var(--tb-text-dim);
 }
 
+/* Overlay: neutral scrim, no colour cast. */
 .search__overlay {
   position: fixed;
   inset: 0;
   z-index: 90;
   display: flex;
   justify-content: center;
-  padding: 12vh 16px 16px;
-  background: rgba(4, 7, 11, 0.72);
-  backdrop-filter: blur(3px);
+  padding: 14vh 16px 16px;
+  background: rgba(6, 7, 10, 0.62);
+  backdrop-filter: blur(8px);
 }
 
 .search__panel {
   width: 100%;
-  max-width: 580px;
-  max-height: 70vh;
+  max-width: 560px;
+  max-height: 66vh;
   display: flex;
   flex-direction: column;
   background: var(--tb-surface);
   border: 1px solid var(--tb-border-strong);
   border-radius: var(--tb-radius-lg);
-  box-shadow: var(--tb-shadow);
+  box-shadow: var(--tb-shadow-lg);
   overflow: hidden;
 }
 
@@ -195,7 +201,7 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKey))
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--tb-border);
   color: var(--tb-text-dim);
 }
@@ -205,72 +211,96 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKey))
   border: 0;
   background: transparent;
   color: var(--tb-text);
-  font-family: var(--tb-font-mono);
-  font-size: 14px;
+  font-family: inherit;
+  font-size: var(--tb-text-lg);
+  font-weight: 500;
   outline: none;
 }
 
+.search__input::placeholder {
+  color: var(--tb-text-dim);
+  font-weight: 400;
+}
+
 .search__close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
   border: 0;
+  border-radius: var(--tb-radius-sm);
   background: transparent;
   color: var(--tb-text-dim);
   cursor: pointer;
-  display: grid;
-  place-items: center;
 }
 
 .search__close:hover {
-  color: var(--tb-danger);
+  background: var(--tb-bg-alt);
+  color: var(--tb-text);
 }
 
 .search__list {
   list-style: none;
   margin: 0;
-  padding: 6px;
+  padding: 8px;
   overflow-y: auto;
 }
 
 .search__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   width: 100%;
-  padding: 9px 10px;
-  border: 1px solid transparent;
+  padding: 9px 11px;
+  border: 0;
   border-radius: var(--tb-radius);
   background: transparent;
   color: var(--tb-text);
-  font-family: var(--tb-font-mono);
-  font-size: 13px;
+  font-family: inherit;
+  font-size: var(--tb-text-sm);
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
 }
 
 .search__item.is-active {
-  border-color: var(--tb-accent);
-  background: rgba(57, 255, 136, 0.09);
+  background: var(--tb-accent-soft);
+  color: var(--tb-text);
+}
+
+.search__item.is-active .search__item-cat {
+  color: var(--tb-accent-strong);
 }
 
 .search__item-name {
   flex: 1;
+  font-weight: 500;
 }
 
 .search__item-cat {
+  font-family: var(--tb-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
   color: var(--tb-text-dim);
-  font-size: 11px;
 }
 
 .search__empty {
   margin: 0;
-  padding: 22px 16px;
+  padding: 28px 16px;
   text-align: center;
+  font-size: var(--tb-text-sm);
   color: var(--tb-text-dim);
-  font-size: 13px;
 }
 
 @media (max-width: 720px) {
   .search__trigger {
-    width: auto;
+    width: 34px;
+    justify-content: center;
+    padding: 6px;
+    border-color: transparent;
+    background: transparent;
   }
 
   .search__trigger-text,

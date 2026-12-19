@@ -13,7 +13,7 @@ async function gotoHydrated(page: Page, path: string) {
 test.describe('navigation', () => {
   test('home renders pre-rendered hero and tool index', async ({ page }) => {
     await page.goto('/zh/')
-    await expect(page.locator('h1')).toContainText('赛博终端式在线工具集')
+      await expect(page.locator('h1')).toContainText('60 款工具')
     // The index links every available tool, which proves SSG emitted content.
     await expect(page.locator('.index a')).toHaveCount(58)
   })

@@ -1,5 +1,5 @@
 export default {
-  brand: { name: 'ToolBox', tagline: 'TOOLS WITHOUT LIMITS.' },
+  brand: { name: 'ToolBox', tagline: 'Runs locally · No sign-up' },
   nav: {
     home: 'Home',
     tools: 'All tools',
@@ -48,8 +48,9 @@ export default {
     needsNetwork: 'Needs network',
   },
   home: {
-    heroTitle: 'Cyberpunk terminal-grade online tools',
-    heroSubtitle: '60 tools that run entirely in your browser. No sign-up, no uploads.',
+    heroTitle: '60 tools, ready when you are',
+        heroSubtitle:
+          'JSON, encoding, images, PDF, crypto and conversion — all handled inside your browser. No sign-up, nothing uploaded.',
     cta: 'Browse all tools',
     stats: 'Status',
     categories: 'Browse by category',

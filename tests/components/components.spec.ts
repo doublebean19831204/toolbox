@@ -30,7 +30,7 @@ describe('ToolCard', () => {
   it('shows the planned badge for unreleased tools', () => {
     const tool = getTool('whois-lookup')!
     const wrapper = mountWithI18n(ToolCard, { tool })
-    expect(wrapper.classes()).toContain('card--planned')
+    expect(wrapper.classes()).toContain('is-planned')
     expect(wrapper.text()).toContain('规划中')
   })
 

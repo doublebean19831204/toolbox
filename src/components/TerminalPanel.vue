@@ -19,17 +19,15 @@ const { t } = useI18n()
 
 <template>
   <section class="panel">
-    <header class="panel__bar">
-      <span class="panel__dot panel__dot--accent" />
-      <span class="panel__dot panel__dot--cyan" />
-      <span class="panel__dot panel__dot--violet" />
-      <span class="panel__title">{{ title }}</span>
+    <header v-if="title || $slots.actions || canDownload || canReset || canClear" class="panel__bar">
+      <h2 class="panel__title">{{ title }}</h2>
+
       <div class="panel__actions">
         <slot name="actions" />
-        <button v-if="canReset" type="button" class="tb-btn tb-btn--sm" @click="emit('reset')">
+        <button v-if="canReset" type="button" class="tb-btn tb-btn--ghost tb-btn--sm" @click="emit('reset')">
           <RotateCcw :size="13" /> {{ t('common.reset') }}
         </button>
-        <button v-if="canClear" type="button" class="tb-btn tb-btn--sm" @click="emit('clear')">
+        <button v-if="canClear" type="button" class="tb-btn tb-btn--ghost tb-btn--sm" @click="emit('clear')">
           <Trash :size="13" /> {{ t('common.clear') }}
         </button>
         <button v-if="canDownload" type="button" class="tb-btn tb-btn--sm" @click="emit('download')">
@@ -37,9 +35,11 @@ const { t } = useI18n()
         </button>
       </div>
     </header>
+
     <div class="panel__body">
       <slot />
     </div>
+
     <footer v-if="$slots.footer" class="panel__footer">
       <slot name="footer" />
     </footer>
@@ -51,42 +51,30 @@ const { t } = useI18n()
   border: 1px solid var(--tb-border);
   border-radius: var(--tb-radius-lg);
   background: var(--tb-surface);
+  box-shadow: var(--tb-shadow);
   overflow: hidden;
 }
 
+/* Header is a label + actions row: no chrome dots, no fake window bar. */
 .panel__bar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: var(--tb-bg-alt);
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 10px 8px 16px;
+  background: var(--tb-surface-2);
   border-bottom: 1px solid var(--tb-border);
 }
 
-.panel__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tb-border-strong);
-}
-
-.panel__dot--accent {
-  background: var(--tb-accent);
-}
-
-.panel__dot--cyan {
-  background: var(--tb-cyan);
-}
-
-.panel__dot--violet {
-  background: var(--tb-violet);
-}
-
 .panel__title {
-  margin-left: 6px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--tb-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: var(--tb-text-xs);
+  font-weight: 560;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--tb-text-dim);
 }
@@ -94,8 +82,9 @@ const { t } = useI18n()
 .panel__actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   margin-left: auto;
+  flex: 0 0 auto;
 }
 
 .panel__body {
